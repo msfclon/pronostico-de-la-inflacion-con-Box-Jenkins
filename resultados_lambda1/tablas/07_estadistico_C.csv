@@ -1,0 +1,3 @@
+﻿fecha,evento,causa,C,H,critico,valor_p,rechaza,decision
+2017-01-01,Gasolinazo,Liberalización de precios de gasolinas: alza de 14% a 20% el 1 de enero de 2017,18.9056,12,21.0261,0.0908334,False,No se rechaza H0 al 5%
+2020-04-01,Pandemia (abril),Desplome de gasolinas por la caída del petróleo y cierre de actividades por COVID-19,26.834,12,21.0261,0.00816372,True,Se rechaza H0 al 5%

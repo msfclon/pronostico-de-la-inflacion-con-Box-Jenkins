@@ -1,0 +1,253 @@
+﻿modelo,parametro_1,parametro_2,correlacion
+A,c,ω 2017-01 escalón,0.00855966
+A,c,ω 2020-04 escalón,-0.0786005
+A,c,φ1,-0.470577
+A,c,Φ1,-0.479883
+A,ω 2017-01 escalón,ω 2020-04 escalón,-0.00212274
+A,φ1,ω 2017-01 escalón,-0.0408677
+A,φ1,ω 2020-04 escalón,0.0522589
+A,Φ1,ω 2017-01 escalón,-0.00294185
+A,Φ1,ω 2020-04 escalón,0.0483442
+A,Φ1,φ1,-0.214426
+B,c,ω 2017-01 escalón,0.0342126
+B,c,ω 2020-04 escalón,-0.0504586
+B,c,θ1,-0.196801
+B,c,Φ1,-0.737024
+B,ω 2017-01 escalón,ω 2020-04 escalón,0.0118102
+B,θ1,ω 2017-01 escalón,-0.0854461
+B,θ1,ω 2020-04 escalón,-0.186642
+B,Φ1,ω 2017-01 escalón,-0.0744788
+B,Φ1,ω 2020-04 escalón,0.0398332
+B,Φ1,θ1,0.274326
+C,c,ω 2017-01 pulso,0.0173684
+C,c,ω 2020-04 escalón,-0.118005
+C,c,φ1,-0.422264
+C,c,Φ1,-0.249207
+C,c,Φ2,-0.457717
+C,ω 2017-01 pulso,ω 2020-04 escalón,-0.00996005
+C,φ1,ω 2017-01 pulso,0.0293027
+C,φ1,ω 2020-04 escalón,0.0573761
+C,Φ1,ω 2017-01 pulso,0.0421922
+C,Φ1,ω 2020-04 escalón,-0.0180489
+C,Φ1,φ1,-0.156628
+C,Φ1,Φ2,-0.363173
+C,Φ2,ω 2017-01 pulso,-0.0914311
+C,Φ2,ω 2020-04 escalón,0.135915
+C,Φ2,φ1,0.0373082
+D,c,ω 2017-01 escalón,-0.033118
+D,c,ω 2020-04 escalón,-0.0622896
+D,c,θ1,-0.0982916
+D,c,Φ1,-0.400898
+D,c,Φ2,-0.507867
+D,ω 2017-01 escalón,ω 2020-04 escalón,0.0143561
+D,θ1,ω 2017-01 escalón,-0.0701932
+D,θ1,ω 2020-04 escalón,-0.168826
+D,Φ1,ω 2017-01 escalón,-0.0978759
+D,Φ1,ω 2020-04 escalón,-0.00120538
+D,Φ1,θ1,0.254708
+D,Φ1,Φ2,-0.368498
+D,Φ2,ω 2017-01 escalón,0.107497
+D,Φ2,ω 2020-04 escalón,0.0668021
+D,Φ2,θ1,-0.0946401
+E,c,ω 2017-01 decaimiento,0.149393
+E,c,ω 2020-04 gradual,0.0139418
+E,c,ω 2020-05 decaimiento,0.0267525
+E,c,φ1,-0.116239
+E,c,Φ1,-0.992914
+E,c,Θ1,-0.975921
+E,ω 2017-01 decaimiento,ω 2020-04 gradual,-3.04474e-05
+E,ω 2017-01 decaimiento,ω 2020-05 decaimiento,0.00165727
+E,ω 2020-04 gradual,ω 2020-05 decaimiento,0.275143
+E,φ1,ω 2017-01 decaimiento,-0.0320342
+E,φ1,ω 2020-04 gradual,0.0975604
+E,φ1,ω 2020-05 decaimiento,0.0536689
+E,Φ1,ω 2017-01 decaimiento,-0.149277
+E,Φ1,ω 2020-04 gradual,-0.0220326
+E,Φ1,ω 2020-05 decaimiento,-0.0311095
+E,Φ1,φ1,0.0578415
+E,Θ1,ω 2017-01 decaimiento,-0.1458
+E,Θ1,ω 2020-04 gradual,-0.037322
+E,Θ1,ω 2020-05 decaimiento,-0.0527186
+E,Θ1,φ1,0.061307
+E,Θ1,Φ1,0.983177
+F,c,ω 2017-01 escalón,0.155707
+F,c,ω 2020-04 pulso,0.00311889
+F,c,θ1,0.0640573
+F,c,Φ1,-0.990791
+F,c,Θ1,-0.949262
+F,ω 2017-01 escalón,ω 2020-04 pulso,0.00759399
+F,θ1,ω 2017-01 escalón,-0.0549944
+F,θ1,ω 2020-04 pulso,-0.275125
+F,Φ1,ω 2017-01 escalón,-0.159986
+F,Φ1,ω 2020-04 pulso,-0.00293228
+F,Φ1,θ1,-0.0650739
+F,Θ1,ω 2017-01 escalón,-0.149946
+F,Θ1,ω 2020-04 pulso,0.0108567
+F,Θ1,θ1,-0.102624
+F,Θ1,Φ1,0.959376
+G,ω 2017-01 escalón,ω 2020-05 escalón,0.00757213
+G,θ1,ω 2017-01 escalón,-0.0342352
+G,θ1,ω 2020-05 escalón,-0.059266
+G,Θ1,ω 2017-01 escalón,-0.155665
+G,Θ1,ω 2020-05 escalón,0.0342699
+G,Θ1,θ1,-0.092857
+H,ω 2017-01 pulso,ω 2020-05 escalón,0.00379372
+H,φ1,ω 2017-01 pulso,0.0253887
+H,φ1,ω 2020-05 escalón,0.149427
+H,Θ1,ω 2017-01 pulso,-0.000666531
+H,Θ1,ω 2020-05 escalón,0.000131164
+H,Θ1,φ1,0.000491845
+Ref,ω 2017-01 escalón,ω 2020-04 escalón,4.96201e-05
+Ref,δ mes 1,ω 2017-01 escalón,-0.263662
+Ref,δ mes 1,ω 2020-04 escalón,2.47028e-05
+Ref,δ mes 1,δ mes 2,0.41891
+Ref,δ mes 1,δ mes 3,0.189511
+Ref,δ mes 1,δ mes 4,0.083487
+Ref,δ mes 1,δ mes 5,0.0402237
+Ref,δ mes 1,δ mes 6,0.0209795
+Ref,δ mes 1,δ mes 7,0.0156795
+Ref,δ mes 1,δ mes 8,0.0207979
+Ref,δ mes 1,δ mes 9,0.0397321
+Ref,δ mes 1,δ mes 10,0.08506
+Ref,δ mes 1,δ mes 11,0.186927
+Ref,δ mes 1,δ mes 12,0.429654
+Ref,δ mes 1,φ1,-0.015153
+Ref,δ mes 2,ω 2017-01 escalón,4.31253e-05
+Ref,δ mes 2,ω 2020-04 escalón,2.3099e-06
+Ref,δ mes 2,δ mes 3,0.451879
+Ref,δ mes 2,δ mes 4,0.198007
+Ref,δ mes 2,δ mes 5,0.0929543
+Ref,δ mes 2,δ mes 6,0.0432641
+Ref,δ mes 2,δ mes 7,0.0223367
+Ref,δ mes 2,δ mes 8,0.0162587
+Ref,δ mes 2,δ mes 9,0.0209889
+Ref,δ mes 2,φ1,-0.00141684
+Ref,δ mes 3,ω 2017-01 escalón,2.92522e-05
+Ref,δ mes 3,ω 2020-04 escalón,1.56688e-06
+Ref,δ mes 3,δ mes 4,0.437748
+Ref,δ mes 3,δ mes 5,0.204499
+Ref,δ mes 3,δ mes 6,0.0929797
+Ref,δ mes 3,δ mes 7,0.0432754
+Ref,δ mes 3,δ mes 8,0.0223413
+Ref,δ mes 3,δ mes 9,0.0162596
+Ref,δ mes 3,φ1,-0.000961054
+Ref,δ mes 4,ω 2017-01 escalón,8.21307e-06
+Ref,δ mes 4,ω 2020-04 escalón,-0.248962
+Ref,δ mes 4,δ mes 5,0.437768
+Ref,δ mes 4,δ mes 6,0.198071
+Ref,δ mes 4,δ mes 7,0.0900566
+Ref,δ mes 4,δ mes 8,0.0419142
+Ref,δ mes 4,δ mes 9,0.0216373
+Ref,δ mes 4,φ1,-0.000269832
+Ref,δ mes 5,ω 2017-01 escalón,2.00175e-05
+Ref,δ mes 5,ω 2020-04 escalón,1.07225e-06
+Ref,δ mes 5,δ mes 6,0.452004
+Ref,δ mes 5,δ mes 7,0.204513
+Ref,δ mes 5,δ mes 8,0.0929862
+Ref,δ mes 5,δ mes 9,0.0432788
+Ref,δ mes 5,φ1,-0.000657656
+Ref,δ mes 6,ω 2017-01 escalón,2.59323e-05
+Ref,δ mes 6,ω 2020-04 escalón,1.38905e-06
+Ref,δ mes 6,δ mes 7,0.452005
+Ref,δ mes 6,δ mes 8,0.204513
+Ref,δ mes 6,δ mes 9,0.0929869
+Ref,δ mes 6,φ1,-0.000851981
+Ref,δ mes 7,ω 2017-01 escalón,4.22139e-05
+Ref,δ mes 7,ω 2020-04 escalón,2.26108e-06
+Ref,δ mes 7,δ mes 8,0.452005
+Ref,δ mes 7,δ mes 9,0.204514
+Ref,δ mes 7,φ1,-0.0013869
+Ref,δ mes 8,ω 2017-01 escalón,7.51025e-05
+Ref,δ mes 8,ω 2020-04 escalón,4.02256e-06
+Ref,δ mes 8,δ mes 9,0.452005
+Ref,δ mes 8,φ1,-0.00246742
+Ref,δ mes 9,ω 2017-01 escalón,0.000134977
+Ref,δ mes 9,ω 2020-04 escalón,7.22943e-06
+Ref,δ mes 9,φ1,-0.00443455
+Ref,δ mes 10,ω 2017-01 escalón,0.000236268
+Ref,δ mes 10,ω 2020-04 escalón,1.26545e-05
+Ref,δ mes 10,δ mes 2,0.0396722
+Ref,δ mes 10,δ mes 3,0.0209867
+Ref,δ mes 10,δ mes 4,0.0157453
+Ref,δ mes 10,δ mes 5,0.0223434
+Ref,δ mes 10,δ mes 6,0.0432794
+Ref,δ mes 10,δ mes 7,0.0929868
+Ref,δ mes 10,δ mes 8,0.204511
+Ref,δ mes 10,δ mes 9,0.451995
+Ref,δ mes 10,δ mes 11,0.451927
+Ref,δ mes 10,δ mes 12,0.196621
+Ref,δ mes 10,φ1,-0.00776237
+Ref,δ mes 11,ω 2017-01 escalón,0.000390316
+Ref,δ mes 11,ω 2020-04 escalón,2.09052e-05
+Ref,δ mes 11,δ mes 2,0.0847441
+Ref,δ mes 11,δ mes 3,0.0396715
+Ref,δ mes 11,δ mes 4,0.020324
+Ref,δ mes 11,δ mes 5,0.0162624
+Ref,δ mes 11,δ mes 6,0.0223438
+Ref,δ mes 11,δ mes 7,0.0432771
+Ref,δ mes 11,δ mes 8,0.0929772
+Ref,δ mes 11,δ mes 9,0.204482
+Ref,δ mes 11,δ mes 12,0.434522
+Ref,δ mes 11,φ1,-0.0128234
+Ref,δ mes 12,ω 2017-01 escalón,0.000665993
+Ref,δ mes 12,ω 2020-04 escalón,3.56702e-05
+Ref,δ mes 12,δ mes 2,0.193639
+Ref,δ mes 12,δ mes 3,0.0880863
+Ref,δ mes 12,δ mes 4,0.0398334
+Ref,δ mes 12,δ mes 5,0.0215376
+Ref,δ mes 12,δ mes 6,0.0162523
+Ref,δ mes 12,δ mes 7,0.0217671
+Ref,δ mes 12,δ mes 8,0.0417449
+Ref,δ mes 12,δ mes 9,0.0894595
+Ref,δ mes 12,φ1,-0.0218805
+Ref,φ1,ω 2017-01 escalón,-0.0304377
+Ref,φ1,ω 2020-04 escalón,-0.00163022
+E+deriva,c,ω 2017-01 decaimiento,0.173439
+E+deriva,c,ω 2020-04 gradual,-0.00078871
+E+deriva,c,ω 2020-05 decaimiento,0.00934626
+E+deriva,c,ω 2021-01 cambio temporal de deriva,-0.0079057
+E+deriva,c,φ1,-0.140248
+E+deriva,c,Φ1,-0.993004
+E+deriva,c,Θ1,-0.976091
+E+deriva,ω 2017-01 decaimiento,ω 2020-04 gradual,-0.00227774
+E+deriva,ω 2017-01 decaimiento,ω 2020-05 decaimiento,0.00226121
+E+deriva,ω 2017-01 decaimiento,ω 2021-01 cambio temporal de deriva,0.0140635
+E+deriva,ω 2020-04 gradual,ω 2020-05 decaimiento,0.212229
+E+deriva,ω 2020-04 gradual,ω 2021-01 cambio temporal de deriva,0.052666
+E+deriva,ω 2020-05 decaimiento,ω 2021-01 cambio temporal de deriva,0.0780637
+E+deriva,φ1,ω 2017-01 decaimiento,-0.0563737
+E+deriva,φ1,ω 2020-04 gradual,0.0779851
+E+deriva,φ1,ω 2020-05 decaimiento,-0.0278489
+E+deriva,φ1,ω 2021-01 cambio temporal de deriva,-0.0323813
+E+deriva,Φ1,ω 2017-01 decaimiento,-0.172995
+E+deriva,Φ1,ω 2020-04 gradual,-0.00665622
+E+deriva,Φ1,ω 2020-05 decaimiento,-0.0100895
+E+deriva,Φ1,ω 2021-01 cambio temporal de deriva,-0.0111461
+E+deriva,Φ1,φ1,0.0886931
+E+deriva,Θ1,ω 2017-01 decaimiento,-0.170346
+E+deriva,Θ1,ω 2020-04 gradual,-0.0205166
+E+deriva,Θ1,ω 2020-05 decaimiento,-0.0305119
+E+deriva,Θ1,ω 2021-01 cambio temporal de deriva,-0.0139156
+E+deriva,Θ1,φ1,0.101967
+E+deriva,Θ1,Φ1,0.982378
+F+deriva,c,ω 2017-01 escalón,0.144095
+F+deriva,c,ω 2020-04 pulso,-0.000598086
+F+deriva,c,ω 2021-01 cambio temporal de deriva,-0.0173106
+F+deriva,c,θ1,0.0506984
+F+deriva,c,Φ1,-0.992193
+F+deriva,c,Θ1,-0.964669
+F+deriva,ω 2017-01 escalón,ω 2020-04 pulso,0.00330071
+F+deriva,ω 2017-01 escalón,ω 2021-01 cambio temporal de deriva,0.0307307
+F+deriva,ω 2020-04 pulso,ω 2021-01 cambio temporal de deriva,-0.0302952
+F+deriva,θ1,ω 2017-01 escalón,-0.0306882
+F+deriva,θ1,ω 2020-04 pulso,-0.268848
+F+deriva,θ1,ω 2021-01 cambio temporal de deriva,0.111838
+F+deriva,Φ1,ω 2017-01 escalón,-0.148593
+F+deriva,Φ1,ω 2020-04 pulso,0.00142363
+F+deriva,Φ1,ω 2021-01 cambio temporal de deriva,-0.00747052
+F+deriva,Φ1,θ1,-0.0539051
+F+deriva,Θ1,ω 2017-01 escalón,-0.141797
+F+deriva,Θ1,ω 2020-04 pulso,0.0158113
+F+deriva,Θ1,ω 2021-01 cambio temporal de deriva,-0.01124
+F+deriva,Θ1,θ1,-0.09085
+F+deriva,Θ1,Φ1,0.972669

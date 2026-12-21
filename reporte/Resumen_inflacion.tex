@@ -1,0 +1,131 @@
+\documentclass[11pt,letterpaper]{article}
+
+%=== Paquetes ================================================
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\spanishplainpercent
+\usepackage{booktabs,graphicx,float,enumitem,etoolbox,setspace,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+%=== Colores y formato =======================================
+\definecolor{navy}{HTML}{041E42}
+\definecolor{azul}{HTML}{0F6FF5}
+\definecolor{dorado}{HTML}{B6A269}
+\definecolor{gris}{HTML}{4A5568}
+\definecolor{grisclaro}{HTML}{EEF1F6}
+
+\addto\captionsspanish{\renewcommand{\figurename}{Gráfica}\renewcommand{\tablename}{Cuadro}}
+\captionsetup{labelsep=newline, labelfont={bf,color=azul}, textfont={bf,color=navy},
+  justification=raggedright, singlelinecheck=false, skip=2pt}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{}{0em}{}
+\titlespacing*{\section}{0pt}{14pt}{5pt}
+
+\setstretch{1.12}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt, topsep=2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}¿Hacia dónde va la inflación en México?}
+\fancyhead[R]{\small\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\fuente}{Fuente: elaboración propia con datos de Banco de México.}
+\newcommand{\pie}[1]{\par\vspace{2pt}{\footnotesize\raggedright\ifstrempty{#1}{}{Nota: #1\par}\fuente\par}}
+\newcommand{\grafica}[5]{%
+  \begin{figure}[!htb]
+  \caption{#2}\label{#1}
+  {\small\color{gris}#3\par}\vspace{3pt}
+  \centering\includegraphics[width=0.92\linewidth]{../resultados/figuras/reporte/#4.png}
+  \pie{#5}
+  \end{figure}}
+
+\begin{document}
+\thispagestyle{empty}
+
+%=== Encabezado ==============================================
+\noindent\colorbox{navy}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{0.7cm}
+\hspace*{0.5cm}\parbox{\dimexpr\linewidth-1cm}{\raggedright
+{\color{white}\fontsize{22}{27}\selectfont\bfseries ¿Hacia dónde va la inflación en México?\par}
+\vspace{0.25cm}
+{\color{dorado}\Large Un pronóstico para 2027\par}}
+\vspace{0.7cm}}}
+
+\vspace{0.3cm}
+\noindent{\bfseries Mario Sánchez Flores}\\
+{\color{gris}Licenciatura en Actuaría, Universidad de las Américas Puebla · diciembre de 2026}
+
+\vspace{0.4cm}
+\noindent\colorbox{grisclaro}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{0.3cm}
+\hspace*{0.4cm}\parbox{\dimexpr\linewidth-0.8cm}{
+{\bfseries\color{navy}Tres puntos clave}
+\begin{enumerate}[leftmargin=*]
+  \item Para diciembre de 2026 se espera una inflación de 4.1\%, un poco arriba del rango de 2\% a 4\% que busca el Banco de México.
+  \item Para diciembre de 2027 el escenario central es 3.9\%. Pero la incertidumbre es grande: en 95 de cada 100 escenarios queda entre 1.7\% y 6.0\%.
+  \item Probado con lo que pasó en 2026, el método se equivocó menos que suponer que la inflación se queda igual, sobre todo a uno o dos meses de distancia.
+\end{enumerate}}
+\vspace{0.2cm}}}
+
+\section{¿Qué es la inflación?}
+La inflación mide qué tan rápido suben los precios. El INEGI registra cada mes los precios de cientos de productos y servicios que compran los hogares y los resume en un solo número, el Índice Nacional de Precios al Consumidor. La inflación anual compara ese índice con el del mismo mes del año anterior. Si es de 4\%, una canasta que costaba 100 pesos hace un año hoy cuesta 104.
+
+El Banco de México tiene como meta una inflación de 3\%, con un margen de un punto porcentual hacia arriba o hacia abajo. Es decir, considera aceptable que esté entre 2\% y 4\%. La Gráfica~\ref{gra:historia} muestra que desde 2015 la inflación pasó buena parte del tiempo fuera de ese rango. Hubo tres episodios notables: el alza de las gasolinas de enero de 2017, la caída de precios de abril de 2020 al inicio de la pandemia y el repunte de 2021 a 2023, que llegó a 8.7\% en septiembre de 2022.
+
+\grafica{gra:historia}{La inflación en México desde 2015}{Variación anual de los precios al consumidor, en \%}{10_resumen_historia}{la franja gris es el rango de 2\% a 4\% que busca el Banco de México.}
+
+\section{¿Cómo se hizo el pronóstico?}
+El pronóstico usa solo la historia del propio índice de precios, de enero de 2015 a noviembre de 2026. La idea es separar lo que se repite de lo que es sorpresa.
+
+\textbf{Lo que se repite.} Los precios no suben igual todos los meses. En noviembre y octubre suben más, cuando terminan los descuentos de verano en la tarifa eléctrica de varias ciudades. En mayo, cuando esos descuentos empiezan, los precios bajan en promedio (Gráfica~\ref{gra:meses}). El modelo aprende este calendario y lo usa para proyectar cada mes.
+
+\grafica{gra:meses}{Cada mes tiene su propio ritmo de precios}{Aumento promedio de los precios en cada mes del año, en \%}{10_resumen_meses}{en rojo los meses en que los precios bajan en promedio.}
+
+\textbf{La inercia.} Cuando un mes la inflación sale más alta de lo normal, el mes siguiente también tiende a salir un poco más alta. El efecto dura poco: después de dos o tres meses casi desaparece.
+
+\textbf{Los eventos especiales.} El alza de las gasolinas de 2017 subió los precios alrededor de 1.1\% de una vez y para siempre. La pandemia los bajó 0.7\% solo en abril de 2020; en mayo regresaron a su camino. De 2021 a 2023 la inflación mensual fue unos 0.2 puntos más alta de lo normal durante tres años. El modelo marca estos episodios para que no se confundan con el comportamiento normal de los precios.
+
+Con estas tres piezas el modelo calcula el camino más probable de los precios y, a partir de la variación que observó en el pasado, cuánto podría alejarse la realidad de ese camino.
+
+\section{¿Qué dice el pronóstico?}
+La Gráfica~\ref{gra:abanico} es una gráfica de abanico. La línea dorada es el escenario central. Las franjas verdes muestran qué tan lejos puede quedar la inflación: la más oscura contiene la mitad de los escenarios, y la más clara, 95 de cada 100. El abanico se abre conforme se mira más lejos, porque hay más tiempo para que ocurran sorpresas.
+
+\grafica{gra:abanico}{¿Hacia dónde va la inflación?}{Inflación anual en \%; pronóstico de diciembre de 2026 a diciembre de 2027}{10_resumen_abanico}{la franja gris es el rango de 2\% a 4\% que busca el Banco de México.}
+
+\begin{itemize}
+  \item \textbf{Diciembre de 2026:} se espera 4.1\%. En 95 de cada 100 escenarios queda entre 3.7\% y 4.5\%, así que lo más probable es que cierre el año un poco arriba del rango del Banco de México.
+  \item \textbf{Primavera de 2027:} la inflación bajaría a cerca de 3.3\% en abril y mayo, por el calendario de las tarifas eléctricas.
+  \item \textbf{Verano de 2027:} volvería a subir a cerca de 4.3\%.
+  \item \textbf{Diciembre de 2027:} el escenario central es 3.9\%, dentro del rango. Pero en 95 de cada 100 escenarios la inflación queda entre 1.7\% y 6.0\%. A un año de distancia, el pronóstico no puede descartar ni una inflación muy baja ni una de 6\%.
+\end{itemize}
+
+\section{¿Qué tan confiable es?}
+Para saberlo, el método se puso a prueba con datos que no conocía. Se repitió todo el proceso con información solo hasta noviembre de 2025 y se pronosticaron los doce meses siguientes. Después se compararon esos pronósticos con lo que de verdad ocurrió. La comparación se hizo contra la regla más sencilla posible: suponer que la inflación se queda igual que el último dato.
+
+\grafica{gra:validacion}{¿Qué tan bien le fue al método en 2026?}{Inflación anual en \%; pronóstico hecho con datos hasta noviembre de 2025 contra lo que ocurrió}{10_resumen_validacion}{}
+
+La Gráfica~\ref{gra:validacion} muestra el resultado:
+\begin{itemize}
+  \item Los doce meses observados quedaron dentro del rango que el método había calculado.
+  \item El error típico del método fue de 0.36 puntos porcentuales, contra 0.43 de la regla sencilla.
+  \item Al pronosticar solo el mes siguiente, actualizando cada mes, el error típico fue de 0.24 puntos, contra 0.32 de la regla sencilla: casi una cuarta parte menos.
+  \item La ventaja es clara a uno y dos meses de distancia. A tres y cuatro es pequeña, y más allá los datos no alcanzan para afirmar que el método sea mejor.
+  \item El método no anticipó el repunte de marzo y abril de 2026, y esperaba que la inflación bajara antes y volviera a subir más rápido de lo que ocurrió en el verano. Aun así, todos los datos quedaron dentro de su rango.
+\end{itemize}
+
+\section{¿Qué no puede ver?}
+El modelo solo conoce la historia de los precios. No sabe nada del tipo de cambio, del precio del petróleo, de las decisiones del Banco de México ni de lo que pase en otros países. Si en 2027 ocurre algo así, el pronóstico no lo habrá anticipado. Tampoco puede prever un episodio como el de 2021 a 2023: el modelo lo reconoce porque ya ocurrió, no porque lo viera venir.
+
+Además, la prueba de 2026 abarca solo doce meses, y esos mismos meses se usaron para comparar distintas versiones del método. Su desempeño futuro probablemente sea algo peor que el que mostró en esa prueba. También hay que considerar que las sorpresas han sido más grandes en los últimos años que al inicio de la muestra, así que el rango real podría ser algo más amplio que el calculado. Por eso conviene leer el pronóstico como un rango y no como un número exacto.
+
+\vspace{0.4cm}
+\noindent{\color{gris}Los cálculos, las pruebas estadísticas y la comparación con otras especificaciones están en el reporte técnico \textit{¿Qué tan lejos puede ver un modelo univariado la inflación en México?} (archivo \texttt{Reporte\_tecnico\_inflacion.pdf}).}
+
+\end{document}

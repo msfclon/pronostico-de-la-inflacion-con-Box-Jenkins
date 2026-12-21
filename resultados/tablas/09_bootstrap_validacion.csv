@@ -1,0 +1,7 @@
+﻿escala,metodo,ancho_medio_95,cobertura_95
+INPC,Normal (pesos ψ),3.84815,100
+INPC,Bootstrap de residuos,3.85993,100
+INPC,Bootstrap con reestimación,4.09077,100
+Inflación (pp),Normal (pesos ψ),2.73683,100
+Inflación (pp),Bootstrap de residuos,2.74523,100
+Inflación (pp),Bootstrap con reestimación,2.90927,100

@@ -1,0 +1,12 @@
+﻿modelo,finalista,intervenciones,LB_12_24_36,5. Parsimonia,6. Admisibilidad,7. Estabilidad,fallas,BIC,pasa_filtro
+A,True,propias,True,True,True,True,1,41.837,True
+B,True,propias,True,True,True,True,2,37.3548,True
+C,True,propias,True,False,True,True,2,54.6808,False
+D,True,propias,True,True,True,True,2,36.2805,True
+E,True,propias,True,False,False,False,5,47.4235,False
+F,True,propias,True,False,False,False,5,27.031,False
+G,True,propias,True,True,True,True,2,35.8896,True
+H,True,propias,True,True,False,True,2,48.2041,False
+Ref,False,de B,True,True,True,True,1,38.3647,False
+E+deriva,True,propias,True,False,False,False,5,43.3008,False
+F+deriva,True,propias,True,False,False,False,5,20.0629,False

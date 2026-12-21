@@ -1,0 +1,13 @@
+﻿,"ARIMA(1,1,0) + indicadoras mensuales + escalón 2017-01, pulso 2020-04, cambio temporal de deriva 2021-01"
+1. Media cero,Sí (p = 0.978)
+2. Varianza constante,No (BP p = 0.025)
+3. Normalidad,Sí (SW p = 0.850; AD p = 0.627; JB p = 0.506)
+4. Independencia,Sí (LB p = 0.51/0.51/0.63; DW = 1.92)
+5. Parsimonia,Sí (todos significativos)
+6. Admisibilidad,Sí (módulo mín. = 2.824)
+7. Estabilidad,Sí (máx. |r| = 0.39)
+8. Sin atípicos,No (atípicos: 2020-11 (-3.01))
+Supuestos que fallan,2
+Parámetros ARMA,1
+AIC,-20.844
+BIC,27.904

@@ -1,0 +1,13 @@
+﻿,"ARIMA(1,1,0) + indicadoras mensuales"
+1. Media cero,Sí (p = 0.976)
+2. Varianza constante,Sí (BP p = 0.951)
+3. Normalidad,No (SW p = 0.000; AD p = 0.007; JB p = 0.000)
+4. Independencia,Sí (LB p = 0.33/0.54/0.58; DW = 2.00)
+5. Parsimonia,Sí (todos significativos)
+6. Admisibilidad,Sí (módulo mín. = 2.810)
+7. Estabilidad,Sí (máx. |r| = 0.36)
+8. Sin atípicos,"No (atípicos: 2017-01 (+4.23), 2020-04 (-3.28), 2020-05 (+3.25))"
+Supuestos que fallan,2
+Parámetros ARMA,1
+AIC,36.736
+BIC,76.881

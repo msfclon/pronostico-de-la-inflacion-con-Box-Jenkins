@@ -1,0 +1,13 @@
+﻿prueba,estadistico,H0,observado,critico_1%,critico_5%,valor_p_MC,n_regresion,rezagos,rechaza,decision
+HEGY (Franses),t_Π1,Raíz 1 (frecuencia cero),-2.52306,-3.76923,-3.18148,0.2239,119,0,False,No se rechaza H0 al 1%
+HEGY (Franses),t_Π2,Raíz −1 (6 ciclos al año),-3.66698,-3.18596,-2.65039,0.0021,119,0,True,Se rechaza H0 al 1%
+HEGY (Franses),F_Π3Π4,Raíces ±i (3 ciclos),11.1411,7.85303,5.74632,0.0006,119,0,True,Se rechaza H0 al 1%
+HEGY (Franses),F_Π5Π6,Raíces −(√3 ± i)/2 (5 ciclos),7.50736,7.66896,5.7518,0.0114,119,0,False,No se rechaza H0 al 1%
+HEGY (Franses),F_Π7Π8,Raíces (√3 ± i)/2 (1 ciclo),8.43282,8.00862,5.87937,0.0068,119,0,True,Se rechaza H0 al 1%
+HEGY (Franses),F_Π9Π10,Raíces −(1 ± i√3)/2 (4 ciclos),13.0438,7.84764,5.71943,0.0002,119,0,True,Se rechaza H0 al 1%
+HEGY (Franses),F_Π11Π12,Raíces (1 ± i√3)/2 (2 ciclos),8.34907,7.66001,5.76212,0.0069,119,0,True,Se rechaza H0 al 1%
+HEGY (Franses),F_Π3..Π12,Todas las raíces complejas,31.8892,5.37219,4.49048,0,119,0,True,Se rechaza H0 al 1%
+HEGY (Franses),F_Π2..Π12,Todas las raíces estacionales,305.534,5.36533,4.4475,0,119,0,True,Se rechaza H0 al 1%
+OCSB,t_β1,β1 = 0: hace falta ∇,2.94713,-2.75405,-2.0901,0.9936,118,0,False,No se rechaza H0 al 1%
+OCSB,t_β2,β2 = 0: hace falta ∇12,-11.3075,-6.30595,-5.65431,0,118,0,True,Se rechaza H0 al 1%
+OCSB,F_β1β2,β1 = β2 = 0: hace falta ∇∇12,66.7941,22.2777,17.8858,0,118,0,True,Se rechaza H0 al 1%

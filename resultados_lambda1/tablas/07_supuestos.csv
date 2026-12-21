@@ -1,0 +1,13 @@
+﻿,"A: SARIMA(1,1,0)(1,0,0)12","B: SARIMA(0,1,1)(1,0,0)12","C: SARIMA(1,1,0)(1,0,1)12","D: SARIMA(0,1,1)(1,0,1)12"
+1. Media cero,Sí (p = 0.811),Sí (p = 0.801),Sí (p = 0.254),Sí (p = 0.230)
+2. Varianza constante,No (BP p = 0.011),No (BP p = 0.019),No (BP p = 0.005),No (BP p = 0.011)
+3. Normalidad,No (SW p = 0.176; AD p = 0.038; JB p = 0.311),No (SW p = 0.169; AD p = 0.037; JB p = 0.173),Sí (SW p = 0.167; AD p = 0.058; JB p = 0.057),No (SW p = 0.079; AD p = 0.031; JB p = 0.043)
+4. Independencia,Sí (LB p = 0.36/0.29/0.27; DW = 1.88),Sí (LB p = 0.65/0.52/0.52; DW = 1.97),Sí (LB p = 0.27/0.25/0.61; DW = 1.92),Sí (LB p = 0.21/0.43/0.62; DW = 1.95)
+5. Parsimonia,Sí (todos significativos),Sí (todos significativos),No (no signif.: c),No (no signif.: c)
+6. Admisibilidad,Sí (módulo mín. = 2.458),Sí (módulo mín. = 1.997),No (módulo mín. = 1.026),No (módulo mín. = 1.047)
+7. Estabilidad,Sí (máx. |r| = 0.48),Sí (máx. |r| = 0.73),No (máx. |r| = 0.99),No (máx. |r| = 0.99)
+8. Sin atípicos,"No (atípicos: 2024-07 (+2.92), 2024-08 (-3.05))","No (atípicos: 2021-11 (+3.14), 2024-08 (-3.07))","No (atípicos: 2024-07 (+3.12), 2024-08 (-3.13))",No (atípicos: 2024-08 (-3.14))
+Supuestos que fallan,3,3,5,6
+Parámetros ARMA,2,2,3,3
+AIC,60.679,56.303,48.761,46.434
+BIC,77.885,73.508,68.834,66.507

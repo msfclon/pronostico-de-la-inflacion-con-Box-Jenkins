@@ -1,0 +1,33 @@
+﻿formas,omegas,deltas,omegas_significativos,sigma_a,max_abs_e,n_atipicos,loglik,k,n,AIC,BIC,gasolinazo,pandemia,coherente,efecto_pct
+escalon + pulso,1.101 (ee 0.195); -0.694 (ee 0.117),,True,0.204476,3.09251,1,21.7609,16,130,-11.5218,34.3588,escalón ene-17,pulso abr-20,True,+1.11%; -0.69%
+escalon + decaimiento,1.101 (ee 0.194); -0.895 (ee 0.145),0.383,True,0.202439,3.12027,1,23.0673,17,130,-12.1346,36.6135,escalón ene-17,decaimiento abr-20,True,+1.11%; -0.89%
+gradual + pulso,1.160 (ee 0.204); -0.694 (ee 0.117),0.140,True,0.2042,3.09648,1,21.9392,17,130,-9.87843,38.8697,gradual ene-17,pulso abr-20,True,+1.17%; -0.69%
+decaimiento + pulso,1.064 (ee 0.191); -0.693 (ee 0.117),0.949,True,0.204983,3.08894,1,21.437,17,130,-8.87403,39.8741,decaimiento ene-17,pulso abr-20,True,+1.07%; -0.69%
+gradual + decaimiento,1.162 (ee 0.203); -0.897 (ee 0.145),0.144; 0.385,True,0.20215,3.12447,1,23.2574,18,130,-10.5147,41.1009,gradual ene-17,decaimiento abr-20,True,+1.17%; -0.89%
+decaimiento + decaimiento,1.064 (ee 0.189); -0.894 (ee 0.145),0.949; 0.382,True,0.202958,3.11639,1,22.7315,18,130,-9.46295,42.1527,decaimiento ene-17,decaimiento abr-20,True,+1.07%; -0.89%
+escalon + pulso + pulso,1.101 (ee 0.194); -0.836 (ee 0.151); -0.222 (ee 0.151),,False,0.20279,3.11719,1,22.8392,17,130,-11.6783,37.0698,escalón ene-17,pulso abr-20 + pulso may-20,True,+1.11%; -0.83%; -0.22%
+escalon + decaimiento + pulso,1.101 (ee 0.194); -0.897 (ee 0.161); 0.017 (ee 0.128),0.406,False,0.202433,3.12046,1,23.0712,18,130,-10.1424,41.4732,escalón ene-17,decaimiento abr-20 + pulso may-20,True,+1.11%; -0.89%; +0.02%
+gradual + pulso + pulso,1.161 (ee 0.203); -0.837 (ee 0.151); -0.223 (ee 0.151),0.142,False,0.202503,3.1213,1,23.0256,18,130,-10.0512,41.5645,gradual ene-17,pulso abr-20 + pulso may-20,True,+1.17%; -0.83%; -0.22%
+decaimiento + pulso + pulso,1.064 (ee 0.190); -0.835 (ee 0.151); -0.222 (ee 0.151),0.949,False,0.203304,3.11343,1,22.5067,18,130,-9.01338,42.6022,decaimiento ene-17,pulso abr-20 + pulso may-20,True,+1.07%; -0.83%; -0.22%
+gradual + decaimiento + pulso,1.162 (ee 0.203); -0.898 (ee 0.161); 0.017 (ee 0.128),0.144; 0.407,False,0.202141,3.12474,1,23.2613,19,130,-8.52256,45.9606,gradual ene-17,decaimiento abr-20 + pulso may-20,True,+1.17%; -0.89%; +0.02%
+decaimiento + decaimiento + pulso,1.064 (ee 0.189); -0.896 (ee 0.161); 0.017 (ee 0.128),0.949; 0.405,False,0.202952,3.11657,1,22.7354,19,130,-7.47082,47.0123,decaimiento ene-17,decaimiento abr-20 + pulso may-20,True,+1.07%; -0.89%; +0.02%
+pulso + escalon,0.517 (ee 0.124); -1.085 (ee 0.206),,True,0.217039,2.91148,0,14.0094,16,130,3.98116,49.8617,pulso ene-17,escalón abr-20,False,+0.52%; -1.08%
+pulso + gradual,0.517 (ee 0.125); -1.083 (ee 0.211),0.051,True,0.217997,2.89841,0,13.4377,17,130,7.12453,55.8726,pulso ene-17,gradual abr-20,False,+0.52%; -1.08%
+escalon + escalon + escalon,1.101 (ee 0.195); -0.899 (ee 0.211); 0.491 (ee 0.210),,True,0.203421,3.10674,1,22.4384,17,130,-10.8769,37.8712,escalón ene-17,escalón abr-20 + escalón may-20,False,+1.11%; -0.89%; +0.49%
+escalon + escalon,1.102 (ee 0.200); -1.085 (ee 0.198),,True,0.207666,3.04097,1,19.7579,16,130,-7.5158,38.3647,escalón ene-17,escalón abr-20,False,+1.11%; -1.08%
+gradual + escalon + escalon,1.162 (ee 0.204); -0.900 (ee 0.210); 0.490 (ee 0.209),0.144,True,0.203129,3.11094,1,22.627,18,130,-9.25394,42.3617,gradual ene-17,escalón abr-20 + escalón may-20,False,+1.17%; -0.90%; +0.49%
+gradual + escalon,1.164 (ee 0.209); -1.086 (ee 0.198),0.149,True,0.207369,3.04505,1,19.9487,17,130,-5.8973,42.8508,gradual ene-17,escalón abr-20,False,+1.17%; -1.08%
+decaimiento + escalon + escalon,1.064 (ee 0.190); -0.898 (ee 0.211); 0.490 (ee 0.210),0.949,True,0.203931,3.10317,1,22.1107,18,130,-8.22144,43.3942,decaimiento ene-17,escalón abr-20 + escalón may-20,False,+1.07%; -0.89%; +0.49%
+decaimiento + escalon,1.065 (ee 0.195); -1.086 (ee 0.199),0.949,True,0.208165,3.03779,1,19.4449,17,130,-4.88977,43.8583,decaimiento ene-17,escalón abr-20,False,+1.07%; -1.08%
+escalon + gradual,1.102 (ee 0.201); -1.082 (ee 0.203),0.051,True,0.208655,3.02613,1,19.138,17,130,-4.27595,44.4721,escalón ene-17,gradual abr-20,False,+1.11%; -1.08%
+pulso + pulso,0.517 (ee 0.121); -0.692 (ee 0.121),,True,0.21392,2.95751,1,15.8828,16,130,0.234383,46.1149,pulso ene-17,pulso abr-20,False,+0.52%; -0.69%
+pulso + decaimiento,0.517 (ee 0.121); -0.891 (ee 0.150),0.380,True,0.212,2.98103,1,17.0581,17,130,-0.116156,48.6319,pulso ene-17,decaimiento abr-20,False,+0.52%; -0.89%
+gradual + gradual,1.164 (ee 0.210); -1.082 (ee 0.203),0.149; 0.051,True,0.208353,3.03018,1,19.3279,18,130,-2.65586,48.9598,gradual ene-17,gradual abr-20,False,+1.17%; -1.08%
+pulso + escalon + escalon,0.517 (ee 0.121); -0.894 (ee 0.220); 0.492 (ee 0.219),,True,0.212934,2.96965,1,16.4841,17,130,1.03172,49.7798,pulso ene-17,escalón abr-20 + escalón may-20,False,+0.52%; -0.89%; +0.49%
+decaimiento + gradual,1.066 (ee 0.196); -1.083 (ee 0.203),0.949; 0.051,True,0.209156,3.02306,1,18.8275,18,130,-1.655,49.9606,decaimiento ene-17,gradual abr-20,False,+1.07%; -1.08%
+escalon + escalon + pulso,1.101 (ee 0.197); -1.021 (ee 0.202); 0.170 (ee 0.121),,False,0.206117,3.06596,1,20.726,17,130,-7.452,41.2961,escalón ene-17,escalón abr-20 + pulso may-20,False,+1.11%; -1.02%; +0.17%
+gradual + escalon + pulso,1.163 (ee 0.207); -1.022 (ee 0.202); 0.170 (ee 0.121),0.146,False,0.205828,3.07001,1,20.9127,18,130,-5.8254,45.7902,gradual ene-17,escalón abr-20 + pulso may-20,False,+1.17%; -1.02%; +0.17%
+decaimiento + escalon + pulso,1.065 (ee 0.193); -1.021 (ee 0.202); 0.170 (ee 0.121),0.949,False,0.206607,3.06263,1,20.4139,18,130,-4.82775,46.7879,decaimiento ene-17,escalón abr-20 + pulso may-20,False,+1.07%; -1.02%; +0.17%
+pulso + pulso + pulso,0.517 (ee 0.121); -0.834 (ee 0.157); -0.220 (ee 0.157),,False,0.212324,2.97886,1,16.8572,17,130,0.285605,49.0337,pulso ene-17,pulso abr-20 + pulso may-20,False,+0.52%; -0.83%; -0.22%
+pulso + escalon + pulso,0.517 (ee 0.123); -1.019 (ee 0.210); 0.171 (ee 0.126),,False,0.215521,2.93372,1,14.9173,17,130,4.16546,52.9135,pulso ene-17,escalón abr-20 + pulso may-20,False,+0.52%; -1.01%; +0.17%
+pulso + decaimiento + pulso,0.517 (ee 0.121); -0.893 (ee 0.167); 0.017 (ee 0.133),0.402,False,0.211997,2.98113,1,17.0617,18,130,1.87654,53.4922,pulso ene-17,decaimiento abr-20 + pulso may-20,False,+0.52%; -0.89%; +0.02%

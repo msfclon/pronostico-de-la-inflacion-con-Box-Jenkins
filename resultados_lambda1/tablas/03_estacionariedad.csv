@@ -1,0 +1,7 @@
+﻿d,D,serie,n,media,media_p,desv_est,r1,r12,r24,r36,deterministas_ADF,ADF_tau,ADF_critico_1%,ADF_p,ADF_rezagos,ADF_rechaza,deterministas_KPSS,KPSS_eta,KPSS_critico_1%,KPSS_rezagos,KPSS_rechaza,conclusion,elegida,minima_varianza
+0,0,T(Zₜ),131,111.232,1.53603e-107,17.3902,0.999762,0.994583,0.985177,0.979929,ct,-2.18214,-4.03072,0.499908,1,False,ct,0.418797,0.216,6,True,No estacionaria,False,False
+1,0,∇T(Zₜ),130,0.427192,4.36412e-24,0.388339,0.427254,0.388613,0.291766,0.284191,c,-7.07678,-3.48209,4.77918e-10,0,True,c,0.540682,0.739,4,False,Estacionaria,True,True
+0,1,∇₁₂T(Zₜ),119,5.2904,6.40788e-57,1.9293,0.974074,0.33656,-0.0908224,-0.15159,c,-1.43462,-3.4936,0.565573,12,False,c,0.706622,0.739,6,False,Inconclusa,False,False
+1,1,∇∇₁₂T(Zₜ),118,0.0249553,0.538424,0.439347,0.260626,-0.458567,-0.0771672,-0.131122,n,-3.20242,-2.58736,0.00136644,12,True,c,0.168272,0.739,2,False,Estacionaria,False,False
+2,0,∇²T(Zₜ),129,0.00598237,0.870351,0.415474,-0.219217,0.225663,0.231473,0.25669,,,,,,,,,,,,,False,False
+2,1,∇²∇₁₂T(Zₜ),117,0.000981829,0.984218,0.535719,-0.310359,-0.549385,-0.026107,0.00860012,,,,,,,,,,,,,False,False

@@ -1,0 +1,4 @@
+﻿muestra,inicio,fin,n,uso
+Entrenamiento,2015-01,2025-11,131,"Identificación, estimación y supuestos"
+Validación,2025-12,2026-11,12,Error de pronóstico fuera de la muestra
+Muestra completa,2015-01,2026-11,143,Reestimación y pronóstico final

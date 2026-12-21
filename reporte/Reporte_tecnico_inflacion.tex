@@ -1,0 +1,683 @@
+\documentclass[11pt,letterpaper]{article}
+
+%=== Paquetes ================================================
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\spanishplainpercent
+\usepackage{booktabs,graphicx,float,array,multirow,tabularx,enumitem,etoolbox,setspace,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+%=== Colores y formato =======================================
+\definecolor{navy}{HTML}{041E42}
+\definecolor{azul}{HTML}{0F6FF5}
+\definecolor{dorado}{HTML}{B6A269}
+\definecolor{gris}{HTML}{4A5568}
+\definecolor{grisclaro}{HTML}{E2E8F0}
+
+\addto\captionsspanish{\renewcommand{\figurename}{Gráfica}\renewcommand{\tablename}{Cuadro}}
+\captionsetup{labelsep=newline, labelfont={bf,color=azul}, textfont={bf,color=navy},
+  justification=raggedright, singlelinecheck=false, skip=2pt, font=normalsize}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{navy}}{}{0em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setstretch{1.06}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=1pt, topsep=2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}Pronóstico de la inflación con Box--Jenkins}
+\fancyhead[R]{\small\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\fuente}{Fuente: elaboración propia con datos de Banco de México.}
+\newcommand{\subtitulo}[1]{{\small\color{gris}#1\par}\vspace{3pt}}
+\newcommand{\pie}[1]{\par\vspace{2pt}{\footnotesize\raggedright\ifstrempty{#1}{}{Nota: #1\par}\fuente\par}}
+% \grafica[ancho]{etiqueta}{título}{subtítulo}{archivo}{nota}
+\newcommand{\grafica}[6][0.84]{%
+  \begin{figure}[!htb]
+  \caption{#3}\label{#2}
+  \subtitulo{#4}
+  \centering\includegraphics[width=#1\linewidth]{../resultados/figuras/reporte/#5.png}
+  \pie{#6}
+  \end{figure}}
+\newcommand{\conclusion}[1]{\par\textbf{\color{navy}Conclusión:} #1\par}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+%=== Portada =================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent{\large\bfseries\color{navy}Universidad de las Américas Puebla}\\[2pt]
+{\color{gris}Licenciatura en Actuaría}
+
+\vspace*{3.2cm}
+\noindent\colorbox{navy}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{1.1cm}
+\hspace*{0.6cm}\parbox{\dimexpr\linewidth-1.2cm}{\raggedright
+{\color{white}\fontsize{25}{31}\selectfont\bfseries ¿Qué tan lejos puede ver un modelo univariado la inflación en México?\par}
+\vspace{0.6cm}
+{\color{dorado}\Large Pronóstico de la inflación interanual con la metodología Box--Jenkins\par}}
+\vspace{1.1cm}}}
+
+\vspace{1.2cm}
+\noindent{\large Proyecto de portafolio}
+
+\vfill
+\noindent{\large\bfseries Mario Sánchez Flores}\\[2pt]
+Licenciatura en Actuaría\\
+Universidad de las Américas Puebla
+
+\vspace{0.8cm}
+\noindent{\color{gris}San Andrés Cholula, Puebla, diciembre de 2026}
+\end{titlepage}
+
+
+%=== 1. Introducción =========================================
+\section{Introducción}
+
+\subsection{Planteamiento del problema}
+La inflación interanual mide cuánto subieron los precios al consumidor en los últimos doce meses. En México la calcula el Instituto Nacional de Estadística y Geografía (INEGI) a partir del Índice Nacional de Precios al Consumidor (INPC), y el Banco de México tiene como objetivo mantenerla en 3\%, con un intervalo de variabilidad de un punto porcentual hacia arriba y hacia abajo, meta vigente desde 2003 \cite{banxico_meta}.
+
+Entre 2015 y 2026 la inflación pasó por episodios muy distintos: un mínimo de 2.13\% en 2015, un alza en 2017 tras la liberalización del precio de las gasolinas \cite{banxico_it2017}, la caída de precios de abril de 2020 al inicio de la pandemia \cite{inegi_2020} y un máximo de 8.70\% en septiembre de 2022. Un modelo que solo use la historia del propio INPC tiene que reconocer esos episodios sin confundirlos con la dinámica normal de la serie.
+
+\subsection{Pregunta de investigación}
+¿Qué tan lejos puede pronosticar la inflación interanual de México un modelo ARIMA del INPC construido con la metodología Box--Jenkins, y a partir de qué horizonte deja de superar a la regla más simple, que supone que la inflación de los próximos meses será igual a la del último dato?
+
+\subsection{Justificación}
+\begin{enumerate}
+  \item \textbf{Referencia de comparación.} Los pronósticos de bancos y analistas usan modelos con muchas variables. Un modelo univariado bien especificado sirve como punto de partida para medir cuánto agregan esas variables.
+  \item \textbf{Transparencia.} Cada paso de Box--Jenkins se puede verificar con pruebas formales, y el pronóstico se puede reproducir a mano con la ecuación en diferencias.
+  \item \textbf{Utilidad práctica.} La inflación interanual afecta salarios, contratos indexados, tasas de interés y reservas actuariales. Un intervalo de pronóstico honesto ayuda a dimensionar ese riesgo.
+\end{enumerate}
+
+\subsection{Ventanas de la muestra}
+Se usa el INPC general mensual (serie SP1 del Sistema de Información Económica del Banco de México, base segunda quincena de julio de 2018 = 100), consultado el 17 de diciembre de 2026 \cite{banxico_sie}. Los datos de 2014 solo sirven como denominador de la inflación de 2015. El Cuadro~\ref{cua:ventanas} resume las tres ventanas y la Gráfica~\ref{gra:datos} muestra la serie.
+
+\begin{table}[H]
+\caption{Ventanas de la muestra}\label{cua:ventanas}
+\subtitulo{Número de meses y uso de cada ventana}
+\centering
+\begin{tabular}{llrl}
+\toprule
+Ventana & Periodo & $n$ & Uso \\
+\midrule
+Entrenamiento & ene-2015 a nov-2025 & 131 & Identificación, estimación y supuestos \\
+Validación & dic-2025 a nov-2026 & 12 & Error de pronóstico fuera de la muestra \\
+Muestra completa & ene-2015 a nov-2026 & 143 & Reestimación y pronóstico final \\
+\bottomrule
+\end{tabular}
+\pie{}
+\end{table}
+
+\grafica{gra:datos}{INPC e inflación interanual}{Índice base 2Q jul 2018 = 100 y variación anual en \%; ene-2015 a nov-2026}{01_inpc_inflacion}{la zona sombreada es la ventana de validación.}
+
+\subsection{Objetivos e hipótesis}
+\textbf{Objetivo general.} Pronosticar la inflación interanual de México de diciembre de 2026 a diciembre de 2027 con un modelo ARIMA del INPC, construido y verificado con la metodología Box--Jenkins de Guerrero \cite{guerrero}.
+
+\textbf{Objetivos específicos.}
+\begin{enumerate}
+  \item Elegir la transformación y el orden de diferenciación con pruebas formales, incluida la naturaleza de la estacionalidad.
+  \item Identificar, estimar y verificar el modelo con los ocho supuestos del análisis de residuos.
+  \item Modelar el alza de gasolinas de 2017 y la pandemia de 2020 con análisis de intervención.
+  \item Medir el error fuera de la muestra contra el paseo aleatorio y construir intervalos de pronóstico.
+\end{enumerate}
+
+\textbf{Hipótesis.} El logaritmo del INPC es una serie integrada de orden uno con estacionalidad determinista. Un modelo con esa estructura supera al paseo aleatorio en horizontes cortos, pero no a doce meses.
+
+%=== 2. Marco teórico ========================================
+\section{Marco teórico}
+
+\subsection{Operadores y modelos ARIMA}
+Con el operador de retraso $B$, definido por $B^kZ_t = Z_{t-k}$, la diferencia regular es $\nabla = 1-B$ y la estacional es $\nabla_{12} = 1-B^{12}$. Un modelo ARIMA$(p,d,q)$ para la serie transformada $T(Z_t)$ es, en la notación de Guerrero \cite{guerrero},
+\begin{equation}\label{eq:arima}
+\phi(B)\,\nabla^{d}\,T(Z_t) = \theta_0 + \theta(B)\,a_t,
+\end{equation}
+donde $\phi(B) = 1-\phi_1B-\dots-\phi_pB^p$, $\theta(B) = 1-\theta_1B-\dots-\theta_qB^q$ y $\{a_t\}$ es ruido blanco con varianza $\sigma_a^2$. El modelo es estacionario si las raíces de $\phi(B)=0$ están fuera del círculo unitario e invertible si lo están las de $\theta(B)=0$ \cite{box_jenkins}.
+
+\subsection{Transformación de Box y Cox}
+Para estabilizar la varianza se usa la familia de Box y Cox \cite{boxcox}:
+\begin{equation}\label{eq:boxcox}
+T(Z_t) = \begin{cases} (Z_t^{\lambda}-1)/\lambda, & \lambda \neq 0,\\ \log Z_t, & \lambda = 0. \end{cases}
+\end{equation}
+El valor de $\lambda$ se estima por verosimilitud perfil, con el jacobiano de la transformación, y se compara con valores redondos mediante la razón de verosimilitudes. Con $\lambda=0$ se trabaja con $\ell_t = 100\log Z_t$, de modo que $\nabla\ell_t$ es, en buena aproximación, la inflación mensual en por ciento.
+
+\subsection{Raíces unitarias}
+La prueba de Dickey y Fuller aumentada \cite{dickey_fuller} contrasta $H_0:\rho=0$ en
+\begin{equation}\label{eq:adf}
+\nabla Y_t = \alpha + \beta t + \rho Y_{t-1} + \sum_{i=1}^{k}\gamma_i\nabla Y_{t-i} + e_t,
+\end{equation}
+donde no rechazar indica una raíz unitaria. La prueba KPSS \cite{kpss} invierte las hipótesis: su $H_0$ es la estacionariedad. En las dos se usa $\alpha=0.01$.
+
+Las raíces unitarias estacionales se prueban con HEGY \cite{hegy}, en la versión de Franses para datos mensuales \cite{franses}. La regresión de $\nabla_{12}Y_t$ sobre seis pares de variables filtradas separa la raíz $1$, la raíz $-1$ y los cinco pares de raíces complejas de $1-B^{12}$; si se rechazan todas las raíces estacionales, no hace falta $\nabla_{12}$. La prueba de Osborn y coautores (OCSB) \cite{ocsb} usa
+\begin{equation}\label{eq:ocsb}
+\nabla\nabla_{12}Y_t = \sum_{j=1}^{12}\delta_jD_{jt} + \beta_1\nabla_{12}Y_{t-1} + \beta_2\nabla Y_{t-12} + a_t,
+\end{equation}
+con $D_{jt}$ indicadoras de mes: $\beta_1=0$ indica que hace falta $\nabla$ y $\beta_2=0$ que hace falta $\nabla_{12}$. En ambos casos los valores críticos se obtienen por Monte Carlo con el mismo tamaño de muestra.
+
+\subsection{Identificación}
+La función de autocorrelación (FAC) $r_k$ y la función de autocorrelación parcial (FACP) $\phi_{kk}$ de la serie estacionaria sugieren los órdenes $p$ y $q$. Con la fórmula de Bartlett, $\operatorname{Var}(r_k)\approx n^{-1}\bigl(1+2\sum_{j<k}r_j^2\bigr)$, y una banda de $\pm1.96/\sqrt{n}$ para la FACP. Las ecuaciones de Yule--Walker dan estimaciones preliminares; para un AR(2),
+\begin{equation}\label{eq:yw}
+\hat\phi_1 = \frac{r_1(1-r_2)}{1-r_1^2}, \qquad \hat\phi_2 = \frac{r_2-r_1^2}{1-r_1^2}.
+\end{equation}
+
+\subsection{Modelo con estacionalidad determinista}
+Si la estacionalidad es un patrón fijo de medias mensuales, el modelo para $\ell_t$ es
+\begin{equation}\label{eq:ref}
+\nabla\ell_t = \sum_{j=1}^{12}\delta_jD_{jt} + \nabla\xi_t + u_t, \qquad (1-\phi_1B)\,u_t = a_t,
+\end{equation}
+donde $\delta_j$ es la inflación mensual media del mes $j$ y $\xi_t$ reúne los efectos de intervención. Este modelo se llama Ref en el resto del documento. Al acumular las indicadoras, $C_{jt}=\sum_{s\le t}D_{js}$, el nivel queda $\ell_t = \sum_j\delta_jC_{jt} + \xi_t + N_t$ con $\nabla N_t = u_t$.
+
+\subsection{Estimación y verificación}
+Los parámetros se estiman por máxima verosimilitud exacta con el filtro de Kalman \cite{statsmodels}. Cada parámetro se prueba con el estadístico de Wald $z=\hat\beta/\operatorname{ee}(\hat\beta)$, y los modelos se comparan con $\mathrm{BIC} = -2\log L + k\log n$. Los residuos deben cumplir ocho supuestos:
+\begin{enumerate}
+  \item \textbf{Media cero:} prueba $t$ sobre $\bar a$.
+  \item \textbf{Varianza constante:} Breusch--Pagan \cite{breusch_pagan} contra el tiempo.
+  \item \textbf{Normalidad:} Shapiro--Wilk \cite{shapiro_wilk}, Anderson--Darling \cite{anderson_darling} y Jarque--Bera \cite{jarque_bera}.
+  \item \textbf{Independencia:} Ljung--Box \cite{ljung_box}, $Q = n(n+2)\sum_{k=1}^{K}r_k^2/(n-k)\sim\chi^2_{K-p-q}$, con $K = 12, 24, 36$, y Durbin--Watson.
+  \item \textbf{Parsimonia:} todos los parámetros ARMA e intervenciones significativos.
+  \item \textbf{Admisibilidad:} raíces con módulo mayor que 1.05.
+  \item \textbf{Estabilidad:} correlación entre estimadores menor que 0.8 en valor absoluto.
+  \item \textbf{Sin atípicos:} ningún residuo estandarizado con $|\hat a_t/\hat\sigma_a|>3$.
+\end{enumerate}
+
+\subsection{Análisis de intervención}
+Box y Tiao \cite{box_tiao} proponen modelar un evento fechado en $t=I$ con
+\begin{equation}\label{eq:intervencion}
+\xi_t = \frac{\omega(B)}{\delta(B)}\,P_t^{(I)}, \qquad P_t^{(I)} = \begin{cases}1, & t = I,\\ 0, & t\neq I,\end{cases}
+\end{equation}
+y el escalón $S_t^{(I)} = P_t^{(I)}/(1-B)$. El cuadro 7.1 de Guerrero \cite{guerrero} da las formas básicas: pulso $\omega P_t$, escalón $\omega S_t$, decaimiento $\omega P_t/(1-\delta B)$ y cambio gradual $\omega S_t/(1-\delta B)$. La forma se sugiere con los errores de pronóstico hechos desde $I-1$, y la significancia conjunta del evento se mide con
+\begin{equation}\label{eq:c}
+C = \sum_{h=1}^{H}\frac{\hat a_{I+h-1}^{2}}{\hat\sigma_a^{2}} \sim \chi^2_H,
+\end{equation}
+con $H=12$. Como $\ell_t = 100\log Z_t$, un efecto $\omega$ sobre $\ell_t$ equivale a un cambio de $100\,(e^{\omega/100}-1)\%$ en el INPC.
+
+\subsection{Pronóstico}
+Con información hasta $T$, el pronóstico de mínimo error cuadrático medio se obtiene de la ecuación en diferencias del modelo, con los choques futuros iguales a cero. El error a $h$ pasos es $e_T(h) = \sum_{j=0}^{h-1}\psi_j a_{T+h-j}$, donde los pesos $\psi_j$ resultan de $\psi(B) = \theta(B)/[\phi(B)\nabla^d]$. Para Ref, $\phi(B)\nabla = (1-\phi_1B)(1-B)$ y
+\begin{equation}\label{eq:psi}
+\psi_j = 1+\phi_1+\dots+\phi_1^{\,j}, \qquad \operatorname{Var}\,e_T(h) = \sigma_a^2\sum_{j=0}^{h-1}\psi_j^2.
+\end{equation}
+El intervalo al 95\% para $\ell_{T+h}$ es $\hat\ell_T(h)\pm1.96\sqrt{\operatorname{Var}e_T(h)}$, y al aplicar $\exp(\cdot/100)$ se obtiene la mediana del INPC y su intervalo. La inflación interanual es $\pi_t = 100(Z_t/Z_{t-12}-1)$. Hasta $h=12$ el denominador es observado. A $h=13$ también es pronóstico, y la varianza exacta del logaritmo del cociente es
+\begin{equation}\label{eq:h13}
+\operatorname{Var}\bigl[e_T(13)-e_T(1)\bigr] = \operatorname{Var}e_T(13) + \operatorname{Var}e_T(1) - 2\sigma_a^2\psi_0\psi_{12}.
+\end{equation}
+La precisión fuera de la muestra se compara con el paseo aleatorio $\hat\pi_{T+h}=\pi_T$ mediante la U de Theil:
+\begin{equation}\label{eq:theil}
+U(h) = \frac{\mathrm{RMSE}_{\text{modelo}}(h)}{\mathrm{RMSE}_{\text{paseo aleatorio}}(h)},
+\end{equation}
+donde $U<1$ indica que el modelo pronostica mejor. Como verificación adicional, los intervalos se recalculan con bootstrap de residuos \cite{efron}.
+
+%=== 3. Desarrollo ===========================================
+\section{Desarrollo}
+
+\subsection{Transformación}
+La verosimilitud perfil de Box--Cox en el modelo de trabajo $\nabla T(Z_t)=\mu+a_t$ da $\hat\lambda = 0.45$, con intervalo al 95\% de $[-0.25,\,1.15]$. El Cuadro~\ref{cua:boxcox} muestra que no se rechaza ni $\lambda=1$ ni $\lambda=0$. Se elige el logaritmo por tres razones: con logaritmo la deriva es un cambio porcentual; el intervalo de la inflación a 13 meses es exacto; y la evidencia contra la varianza constante es más débil (en el modelo final $p = 0.024$, contra $p = 0.004$ en la especificación sin transformar del Cuadro~\ref{cua:alternativas}).
+
+\begin{table}[H]
+\caption{Razón de verosimilitudes para valores de $\lambda$}\label{cua:boxcox}
+\subtitulo{Contraste de $H_0:\lambda=\lambda_0$ contra $\hat\lambda = 0.45$; $\chi^2_1$ al 5\%}
+\centering
+\begin{tabular}{rlrrl}
+\toprule
+$\lambda_0$ & Transformación & RV & Valor $p$ & Decisión \\
+\midrule
+1 & Ninguna & 2.32 & 0.128 & No se rechaza \\
+0.5 & Raíz cuadrada & 0.02 & 0.894 & No se rechaza \\
+0 & Logaritmo & 1.56 & 0.212 & No se rechaza \\
+$-0.5$ & Inversa de la raíz & 6.81 & 0.009 & Se rechaza \\
+$-1$ & Inversa & 15.46 & 0.000 & Se rechaza \\
+\bottomrule
+\end{tabular}
+\pie{}
+\end{table}
+\conclusion{se modela $\ell_t = 100\log Z_t$.}
+
+\subsection{Estacionariedad y tipo de estacionalidad}
+El Cuadro~\ref{cua:adf} resume ADF y KPSS al 1\%. En $\ell_t$ las dos pruebas coinciden en que hay raíz unitaria. En $\nabla\ell_t$ ADF la rechaza y KPSS no rechaza la estacionariedad. Además, $\nabla\ell_t$ tiene la menor desviación estándar de las versiones diferenciadas, lo que descarta sobrediferenciar.
+
+\begin{table}[H]
+\caption{Pruebas de raíz unitaria en la frecuencia cero}\label{cua:adf}
+\subtitulo{Estadísticos y valores críticos al 1\%; entrenamiento}
+\centering
+\begin{tabular}{lrrrrl}
+\toprule
+Serie & Desv. est. & $r_1$ & ADF $\tau$ (crítico) & KPSS $\eta$ (crítico) & Conclusión \\
+\midrule
+$\ell_t$ & 15.532 & 1.00 & $-2.79$ ($-4.04$) & 0.265 (0.216) & No estacionaria \\
+$\nabla\ell_t$ & 0.352 & 0.42 & $-7.17$ ($-3.48$) & 0.178 (0.739) & Estacionaria \\
+$\nabla_{12}\ell_t$ & 1.517 & 0.97 & $-1.62$ ($-3.49$) & 0.246 (0.739) & Inconclusa \\
+$\nabla\nabla_{12}\ell_t$ & 0.397 & 0.26 & $-3.22$ ($-2.59$) & 0.187 (0.739) & Estacionaria \\
+\bottomrule
+\end{tabular}
+\pie{ADF con tendencia en $\ell_t$ y constante en las diferencias; rezagos por AIC.}
+\end{table}
+
+ADF y KPSS no prueban las frecuencias estacionales. Para decidir si hace falta $\nabla_{12}$ se usan HEGY y OCSB (Cuadro~\ref{cua:hegy}), con valores críticos por Monte Carlo (10{,}000 réplicas bajo $H_0$). HEGY no rechaza la raíz en la frecuencia cero ($p=0.224$), pero rechaza la raíz $-1$ y el conjunto de raíces complejas. Solo el par $\Pi_5$--$\Pi_6$ queda en el límite ($p = 0.011$). OCSB lleva a la misma conclusión: hace falta $\nabla$, pero no $\nabla_{12}$.
+
+\begin{table}[H]
+\caption{Pruebas de raíces unitarias estacionales}\label{cua:hegy}
+\subtitulo{HEGY (versión de Franses) y OCSB; valores críticos al 1\% por Monte Carlo}
+\centering
+\small
+\begin{tabular}{llrrrl}
+\toprule
+Prueba & Hipótesis nula & Observado & Crítico 1\% & Valor $p$ & ¿Rechaza? \\
+\midrule
+HEGY $t(\Pi_1)$ & Raíz 1 (frecuencia cero) & $-2.52$ & $-3.77$ & 0.224 & No \\
+HEGY $t(\Pi_2)$ & Raíz $-1$ & $-3.67$ & $-3.19$ & 0.002 & Sí \\
+HEGY $F(\Pi_3,\Pi_4)$ & Raíces $\pm i$ & 11.14 & 7.85 & 0.001 & Sí \\
+HEGY $F(\Pi_5,\Pi_6)$ & Raíces $-(\sqrt3\pm i)/2$ & 7.51 & 7.67 & 0.011 & No \\
+HEGY $F(\Pi_7,\Pi_8)$ & Raíces $(\sqrt3\pm i)/2$ & 8.43 & 8.01 & 0.007 & Sí \\
+HEGY $F(\Pi_9,\Pi_{10})$ & Raíces $-(1\pm i\sqrt3)/2$ & 13.04 & 7.85 & 0.000 & Sí \\
+HEGY $F(\Pi_{11},\Pi_{12})$ & Raíces $(1\pm i\sqrt3)/2$ & 8.35 & 7.66 & 0.007 & Sí \\
+HEGY $F(\Pi_3,\dots,\Pi_{12})$ & Todas las complejas & 31.89 & 5.37 & 0.000 & Sí \\
+\midrule
+OCSB $t(\beta_1)$ & Hace falta $\nabla$ & 2.95 & $-2.75$ & 0.994 & No \\
+OCSB $t(\beta_2)$ & Hace falta $\nabla_{12}$ & $-11.31$ & $-6.31$ & 0.000 & Sí \\
+\bottomrule
+\end{tabular}
+\pie{HEGY con indicadoras mensuales y tendencia; $n = 119$ en la regresión.}
+\end{table}
+
+Sin $\nabla_{12}$, la estacionalidad puede ser un patrón fijo de medias mensuales o un proceso estacional estacionario muy persistente. Tres resultados apuntan al patrón fijo. Primero, la FAC de $\nabla\ell_t$ en 12, 24, 36 y 48 vale 0.37, 0.23, 0.21 y 0.31, mientras que un SAR(1) con el mismo $r_{12}$ daría 0.37, 0.14, 0.05 y 0.02. Segundo, un SARMA(1,1) estacional estima $\Phi_1 = 0.997$ y $\Theta_1 = 0.946$: los dos polinomios casi se cancelan. Tercero, el patrón mensual no cambió entre 2015--2019 y 2022--2025 (prueba de interacción $F(11,82) = 1.28$, $p = 0.248$). Las medias de los meses son distintas entre sí ($F(11,118) = 7.63$, $p<0.001$).
+
+\conclusion{$d=1$ y $D=0$; la estacionalidad se representa con doce constantes mensuales.}
+
+\subsection{Identificación}
+Se calcularon la FAC y la FACP de $\nabla\ell_t$ menos sus medias mensuales (Gráfica~\ref{gra:fac}). La FAC solo sale de las bandas de Bartlett en el rezago 1 ($r_1 = 0.357$) y la FACP se corta después del rezago 1 ($\hat\phi_{22} = 0.005$). Los rezagos 7, 24 y 28 de la FACP salen apenas de la banda y están aislados; con 36 rezagos al 5\% se esperan uno o dos así por azar. No queda correlación en 12, 24 ni 36, lo que confirma que las medias mensuales absorben la estacionalidad.
+
+\grafica{gra:fac}{FAC y FACP de la inflación mensual sin medias mensuales}{$\nabla\ell_t$ menos la media de cada mes; entrenamiento; bandas al 95\%}{04_fac_facp}{FAC con bandas de Bartlett y FACP con $\pm1.96/\sqrt{n}$.}
+
+El patrón es el de un AR(1). Las estimaciones preliminares por momentos (Cuadro~\ref{cua:momentos}) dan $\hat\phi_1 = 0.357$. Si se ajusta un AR(2), $\hat\phi_2 = 0.005$, prácticamente cero.
+
+\begin{table}[H]
+\caption{Estimaciones preliminares por momentos}\label{cua:momentos}
+\subtitulo{A partir de $r_1 = 0.357$ y $r_2 = 0.132$}
+\centering
+\begin{tabular}{llrl}
+\toprule
+Modelo & Parámetro & Estimación & Ecuación \\
+\midrule
+AR(1) & $\phi_1$ & 0.357 & $\phi_1 = r_1$ \\
+AR(2) & $\phi_1$ & 0.355 & Ecuación \eqref{eq:yw} \\
+AR(2) & $\phi_2$ & 0.005 & Ecuación \eqref{eq:yw} \\
+MA(1) & $\theta_1$ & $-0.420$ & $r_1 = -\theta_1/(1+\theta_1^2)$ \\
+\bottomrule
+\end{tabular}
+\pie{}
+\end{table}
+\conclusion{se propone el modelo Ref, ARIMA(1,1,0) con doce constantes mensuales (ecuación \ref{eq:ref}).}
+
+\subsection{Estimación del modelo base}
+Sin intervenciones, la máxima verosimilitud da $\hat\phi_1 = 0.356$ (ee 0.082, $p<0.001$), muy cerca de la estimación preliminar, y $\hat\sigma_a^2 = 0.063$. Diez de las doce constantes mensuales son significativas; las de abril ($-0.035$) y mayo ($-0.080$) no lo son. El modelo tiene $\log L = -4.37$ y $\mathrm{BIC} = 76.88$.
+\conclusion{el AR(1) es significativo y su estimación coincide con la de Yule--Walker.}
+
+\subsection{Verificación del modelo base}
+El modelo base cumple media cero, varianza constante, independencia, parsimonia, admisibilidad y estabilidad, pero falla en normalidad y en atípicos (primera columna del Cuadro~\ref{cua:supuestos}). Hay tres residuos estandarizados fuera de $\pm3$: enero de 2017 ($+4.23$), abril de 2020 ($-3.28$) y mayo de 2020 ($+3.25$). Los dos primeros coinciden con eventos documentados; el tercero es el rebote que sigue a abril, como se ve en la siguiente sección.
+\conclusion{los atípicos tienen causa conocida y se tratan con análisis de intervención.}
+
+\subsection{Análisis de intervención}
+\textbf{Eventos.} El 1 de enero de 2017 inició la liberalización de los precios de las gasolinas; ese mes el INPC subió 1.70\%, el mayor aumento mensual de la muestra \cite{banxico_it2017}. En abril de 2020 el INPC cayó 1.01\%, la mayor caída mensual de la muestra, por el desplome de los energéticos al inicio de la pandemia \cite{inegi_2020}.
+
+\textbf{Errores desde $I-1$.} Con el modelo base y la información hasta el mes previo a cada evento se pronosticaron los doce meses siguientes (Gráfica~\ref{gra:errores}). En 2017 los doce errores son positivos y crecen de $+1.06$ a $+1.99$: el nivel quedó arriba de lo esperado de forma permanente, que es la firma de un escalón. En 2020 los errores son $-0.82$, $-0.30$ y $-0.07$, y después oscilan alrededor de cero: la caída fue transitoria y se revirtió en mayo.
+
+\grafica[1]{gra:errores}{Errores de pronóstico desde el mes previo a cada evento}{Observado menos pronóstico de $\ell_t$, en \% del INPC; modelo base}{07_errores_intervencion}{bandas de $\pm1.96$ errores estándar del pronóstico. El tercer panel corresponde al periodo 2021--2023.}
+
+El estadístico $C$ (Cuadro~\ref{cua:c}) rechaza que los dos eventos sean ruido.
+
+\begin{table}[H]
+\caption{Estadístico $C$ por evento}\label{cua:c}
+\subtitulo{$H = 12$ meses; valor crítico $\chi^2_{12}$ al 5\% = 21.03}
+\centering
+\begin{tabular}{llrrll}
+\toprule
+Evento & Inicio & $C$ & Valor $p$ & Decisión & Efecto en los errores \\
+\midrule
+Gasolinazo & ene-2017 & 22.07 & 0.037 & Se rechaza $H_0$ & Permanente \\
+Pandemia & abr-2020 & 31.89 & 0.001 & Se rechaza $H_0$ & Transitorio \\
+\bottomrule
+\end{tabular}
+\pie{}
+\end{table}
+
+\textbf{Formas.} Se estimaron todas las combinaciones de cuatro formas para 2017 y ocho para 2020: escalón, pulso, decaimiento y cambio gradual en abril, y cuatro combinaciones de abril con mayo. Se ordenaron con cuatro criterios en este orden: (1) coherencia con el evento, es decir, efecto con el signo económico (positivo en 2017, negativo en 2020) y con la persistencia que muestran los errores; (2) todos los $\omega$ significativos; (3) menos atípicos; y (4) menor BIC. El Cuadro~\ref{cua:formas} muestra las formas de 2020 con el escalón de 2017 fijo.
+
+\begin{table}[H]
+\caption{Comparación de formas para la intervención de 2020}\label{cua:formas}
+\subtitulo{Con escalón en ene-2017; efecto sobre el INPC en \%; ordenadas con los cuatro criterios}
+\centering
+\small
+\begin{tabular}{lrcccr}
+\toprule
+Forma en 2020 & Efecto (\%) & Coherente & $\omega$ signif. & Atípicos & BIC \\
+\midrule
+\textbf{Pulso abr} & $\mathbf{-0.69}$ & \textbf{Sí} & \textbf{Sí} & \textbf{1} & \textbf{34.36} \\
+Decaimiento abr ($\hat\delta = 0.38$) & $-0.89$ & Sí & Sí & 1 & 36.61 \\
+Pulso abr + pulso may & $-0.83$; $-0.22$ & Sí & No & 1 & 37.07 \\
+Decaimiento abr + pulso may & $-0.89$; $+0.02$ & Sí & No & 1 & 41.47 \\
+Escalón abr + escalón may & $-0.89$; $+0.49$ & No & Sí & 1 & 37.87 \\
+Escalón abr & $-1.08$ & No & Sí & 1 & 38.36 \\
+Gradual abr ($\hat\delta = 0.05$) & $-1.08$ & No & Sí & 1 & 44.47 \\
+Escalón abr + pulso may & $-1.02$; $+0.17$ & No & No & 1 & 41.30 \\
+Sin intervención & -- & -- & -- & 3 & 76.88 \\
+\bottomrule
+\end{tabular}
+\pie{una forma es coherente si su efecto acumulado tiene el signo del evento y es transitorio cuando los errores desde $I-1$ lo son. El escalón de abril implica que los precios quedaron 1.08\% abajo de forma permanente, lo que contradice los errores de la Gráfica~\ref{gra:errores}.}
+\end{table}
+
+El pulso de abril queda primero: los precios cayeron 0.69\% ese mes y regresaron a su trayectoria en mayo. El decaimiento es la segunda opción, con un BIC 2.3 puntos mayor. Las combinaciones con mayo no mejoran, porque el efecto de mayo no es significativo cuando abril ya es un pulso ($-0.22$, ee 0.15). Para 2017, el escalón supera al cambio gradual (BIC 38.87) y al decaimiento (39.87); el pulso se descarta porque implica que los precios regresaron en febrero, lo que contradice los errores positivos de todo el año.
+
+\textbf{Deriva 2021--2023.} Con las dos intervenciones, los residuos de 2021 a 2023 tienen media 0.090 (prueba $t = 2.81$, $p = 0.008$) y el 69\% son positivos. Como la media es positiva, se evaluó un cambio temporal de la deriva: una rampa de enero de 2021 a diciembre de 2023 que equivale a sumar $\omega$ a la inflación mensual de esos 36 meses. Su estimación es $\hat\omega = 0.217$ (ee 0.058) y el BIC baja de 34.36 a 27.90. Por eso se incluye. Su estadístico $C$ con doce meses es 15.79 ($p = 0.201$): el efecto se acumula lentamente y no se nota en el primer año, sino en los tres.
+
+\grafica{gra:efectos}{Efecto estimado de las intervenciones sobre el INPC}{Efecto acumulado en \% del nivel del INPC; modelo final, entrenamiento}{07_efectos_intervencion}{}
+
+\conclusion{la pandemia se modela con un pulso negativo en abril de 2020 ($-0.71\%$), el gasolinazo con un escalón en enero de 2017 ($+1.14\%$) y el periodo 2021--2023 con un cambio temporal de la deriva ($+0.22$ puntos de inflación mensual).}
+
+\subsection{Modelo con intervención}
+El Cuadro~\ref{cua:parametros} muestra las estimaciones del modelo final con el entrenamiento y con la muestra completa. Todos los parámetros ARMA y de intervención son significativos y cambian poco al agregar los doce meses de validación. La desviación estándar de los residuos baja 22\% respecto al modelo base ($\hat\sigma_a$ pasa de 0.250 a 0.196).
+
+\begin{table}[H]
+\caption{Parámetros del modelo final}\label{cua:parametros}
+\subtitulo{Máxima verosimilitud exacta; error estándar entre paréntesis; prueba de Wald al 5\%}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Parámetro & Entrenamiento & Muestra completa & Efecto (muestra completa) \\
+\midrule
+$\phi_1$ & 0.354 (0.082) & 0.378 (0.078) & -- \\
+$\omega$ escalón ene-2017 & 1.138 (0.195) & 1.142 (0.195) & $+1.15\%$ permanente \\
+$\omega$ pulso abr-2020 & $-0.708$ (0.120) & $-0.703$ (0.119) & $-0.70\%$ en abril \\
+$\omega$ deriva 2021--2023 & 0.217 (0.058) & 0.216 (0.059) & $+0.22$ pp al mes \\
+$\sigma_a^2$ & 0.0384 & 0.0394 & -- \\
+\midrule
+$\log L$ & 27.42 & -- & \\
+BIC & 27.90 & 28.00 & \\
+\bottomrule
+\end{tabular}
+\pie{las doce constantes mensuales están en la Gráfica~\ref{gra:medias}. El efecto en el INPC es $100(e^{\omega/100}-1)$.}
+\end{table}
+
+La Gráfica~\ref{gra:medias} muestra las doce constantes estimadas con el entrenamiento. Con la muestra completa, noviembre (0.64\%) y octubre (0.51\%) tienen la mayor inflación mensual media, meses en que termina el programa de tarifas eléctricas de temporada cálida en varias ciudades; mayo, cuando ese programa entra en vigor, es el único mes con caída significativa ($-0.20\%$), y abril no es distinto de cero \cite{inegi_2026}. La suma de las doce constantes equivale a una inflación anual de 3.83\% cuando $u_t$ está en su media.
+
+\grafica{gra:medias}{Inflación mensual media por mes}{Constantes $\delta_j$ del modelo final en \% mensual, con intervalos al 95\%; entrenamiento}{07_medias_mensuales}{en dorado los meses no significativos al 5\%.}
+
+El Cuadro~\ref{cua:supuestos} resume los ocho supuestos. Con las intervenciones, la normalidad se cumple y desaparecen los atípicos de 2017 y 2020. Quedan dos fallas: la varianza no es constante (Breusch--Pagan $p = 0.025$) y hay un residuo de $-3.01$ en noviembre de 2020.
+
+\begin{table}[H]
+\caption{Los ocho supuestos del análisis de residuos}\label{cua:supuestos}
+\subtitulo{Modelo base y modelo final; nivel de significancia de 5\%}
+\centering
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.5cm}}
+\toprule
+Supuesto & Base, entrenamiento & Final, entrenamiento & Final, muestra completa \\
+\midrule
+1. Media cero & Sí ($p = 0.976$) & Sí ($p = 0.978$) & Sí ($p = 0.975$) \\
+2. Varianza constante & Sí ($p = 0.951$) & No ($p = 0.025$) & No ($p = 0.024$) \\
+3. Normalidad & No (SW $p<0.001$) & Sí (SW $p = 0.850$) & Sí (SW $p = 0.234$) \\
+4. Independencia & Sí (LB $p\ge0.33$) & Sí (LB $p\ge0.51$) & Sí (LB $p\ge0.11$) \\
+5. Parsimonia & Sí & Sí & Sí \\
+6. Admisibilidad & Sí (2.81) & Sí (2.82) & Sí (2.65) \\
+7. Estabilidad & Sí (0.36) & Sí (0.39) & Sí (0.41) \\
+8. Sin atípicos & No (ene-17, abr-20, may-20) & No (nov-20: $-3.01$) & No (nov-20, jul-24) \\
+\midrule
+Supuestos que fallan & 2 & 2 & 2 \\
+\bottomrule
+\end{tabular}
+\pie{LB = Ljung--Box con $K = 12, 24, 36$; admisibilidad = módulo mínimo de las raíces; estabilidad = máxima correlación absoluta entre estimadores. En la muestra completa el residuo de jul-2024 es $+2.93$ estandarizado y $+3.01$ estudentizado.}
+\end{table}
+
+La prueba de varianza rechaza al 5\% pero no al 1\%. La volatilidad de los residuos crece con el tiempo: con la muestra completa su desviación estándar es 0.14 en 2015--2016, 0.17 en 2017--2019, 0.19 en 2021--2023 y 0.24 desde 2024, contra $\hat\sigma_a = 0.198$ en todo el periodo. En consecuencia, los intervalos, que suponen varianza constante, pueden quedar angostos para los meses recientes. El bootstrap de residuos no corrige este problema, porque también supone que los errores tienen la misma distribución en todo el periodo. Ni noviembre de 2020 ni julio de 2024 tienen un evento documentado que justifique una intervención; se dejan como atípicos.
+
+\textbf{Normalidad.} Los residuos del modelo final tienen sesgo $-0.19$ ($p = 0.365$) y curtosis en exceso 0.32 ($p = 0.461$). Shapiro--Wilk ($p = 0.850$), Anderson--Darling ($p = 0.627$) y Jarque--Bera ($p = 0.506$) no rechazan. La regla empírica también se cumple: 70.8\%, 94.6\% y 100\% de los residuos caen a $\pm1$, $\pm2$ y $\pm3$ desviaciones estándar, dentro de los intervalos de Monte Carlo para $n = 130$ (Gráfica~\ref{gra:normalidad}).
+
+\grafica{gra:normalidad}{Distribución de los residuos del modelo final}{Histograma con la densidad normal y gráfica cuantil-cuantil; entrenamiento}{08_histograma_qq}{}
+
+\conclusion{la normalidad aproximada se cumple, así que los intervalos oficiales son los normales y el bootstrap queda como verificación.}
+
+\subsection{Especificaciones alternativas}
+Antes de llegar a Ref se probaron otras especificaciones con la misma ventana de validación. El Cuadro~\ref{cua:alternativas} las compara: el INPC sin transformar, el logaritmo con un SAR(1) multiplicativo y el modelo aerolínea $(0,1,1)(0,1,1)_{12}$.
+
+\begin{table}[H]
+\caption{Comparación con especificaciones alternativas}\label{cua:alternativas}
+\subtitulo{Supuestos que fallan con la muestra completa y RMSE de la inflación (pp) en la validación}
+\centering
+\small
+\begin{tabular}{lcrrrrrr}
+\toprule
+Especificación & Fallan & \multicolumn{4}{c}{RMSE origen móvil por $h$} & \multicolumn{2}{c}{Origen fijo} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}
+ & & 1 & 3 & 6 & 12 & RMSE & $U$ \\
+\midrule
+\textbf{Ref con intervenciones} & \textbf{2} & \textbf{0.244} & \textbf{0.712} & \textbf{0.658} & \textbf{0.043} & \textbf{0.358} & \textbf{0.84} \\
+INPC sin transformar & 3 & 0.285 & 0.810 & 0.803 & 0.141 & 0.482 & 1.13 \\
+SAR(1) multiplicativo & 1 & 0.286 & 0.859 & 1.103 & 0.578 & 0.766 & 1.79 \\
+Modelo aerolínea & 2 & 0.233 & 0.706 & 0.831 & 0.743 & 0.632 & 1.48 \\
+Paseo aleatorio & -- & 0.319 & 0.762 & 0.647 & 0.078 & 0.427 & 1.00 \\
+\bottomrule
+\end{tabular}
+\pie{el INPC sin transformar falla en varianza, normalidad y atípicos; el SAR(1), en normalidad; el modelo aerolínea, en normalidad y atípicos. A $h = 12$ hay un solo origen.}
+\end{table}
+
+El modelo aerolínea es ligeramente mejor que Ref a uno y tres meses, pero se aleja a seis y doce. Su MA estacional estimado es prácticamente 1 ($\hat\Theta_1 = 1.000$ sin intervenciones), lo que indica que $\nabla_{12}$ sobrediferencia una estacionalidad determinista. El error del SAR(1) multiplicativo es mayor que el de Ref en los cuatro horizontes. Ref es el único con $U<1$ en el origen fijo.
+
+\conclusion{Ref tiene el menor error promedio de validación y el menor con origen fijo, aunque el modelo aerolínea lo supera por poco a uno y tres meses. Solo el SAR(1) falla menos supuestos (uno contra dos), pero su error a seis y doce meses es mucho mayor.}
+
+\subsection{Sobreajuste}
+Se revisó en cuatro partes. \textbf{Primera:} se agregó un parámetro. En un AR(2), $\hat\phi_2 = -0.108$ (ee 0.090, $p = 0.229$); en un ARMA(1,1), $\hat\theta_1 = -0.399$ (ee 0.225, $p = 0.076$). Ninguno es significativo. \textbf{Segunda:} la razón de verosimilitudes contra Ref no rechaza en ningún caso (Cuadro~\ref{cua:sobreajuste}), y los dos tienen mayor BIC.
+
+\begin{table}[H]
+\caption{Sobreajuste: modelos con un parámetro más}\label{cua:sobreajuste}
+\subtitulo{Mismas intervenciones y constantes mensuales; entrenamiento y validación con origen móvil}
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Modelo & $\log L$ & RV & Valor $p$ & BIC & $\hat\sigma_a$ dentro & RMSE fuera ($h=1$) \\
+\midrule
+Ref: AR(1) & 27.42 & -- & -- & 27.90 & 0.196 & 0.235 \\
+AR(2) & 28.14 & 1.43 & 0.232 & 31.34 & 0.195 & 0.220 \\
+ARMA(1,1) & 28.51 & 2.17 & 0.141 & 30.60 & 0.194 & 0.225 \\
+\bottomrule
+\end{tabular}
+\pie{RV $= 2(\log L_1 - \log L_0) \sim \chi^2_1$. $\hat\sigma_a$ y RMSE fuera de la muestra están en unidades de $\ell_t$ (\% del INPC).}
+\end{table}
+
+\textbf{Tercera:} el error fuera de la muestra a un paso es 20\% mayor que $\hat\sigma_a$ dentro de la muestra (0.235 contra 0.196). Esa diferencia es normal con doce observaciones y no indica sobreajuste. El AR(2) tiene un error fuera de la muestra un poco menor (0.220), pero la diferencia no compensa un parámetro que no es significativo. \textbf{Cuarta:} se reestimó Ref con datos hasta cada mes de diciembre de 2021 a noviembre de 2026 (Gráfica~\ref{gra:estabilidad}). Los cuatro parámetros se mantienen dentro del intervalo al 95\% de la muestra completa en todas las ventanas, salvo la deriva entre marzo y octubre de 2022, en pleno repunte de la inflación y con la rampa a la mitad, cuando su estimación llegó a 0.38. $\hat\phi_1$ se mueve entre 0.31 y 0.45, y el pulso de 2020 entre $-0.73$ y $-0.69$.
+
+\grafica{gra:estabilidad}{Estabilidad de los parámetros al agregar datos}{Estimación e intervalo al 95\% con datos de ene-2015 hasta cada mes}{09_estabilidad}{la línea punteada marca el fin del entrenamiento (nov-2025).}
+
+\conclusion{no hay evidencia de sobreajuste y los parámetros son estables.}
+
+\subsection{Validación}
+Se pronosticaron los doce meses de validación de dos formas: con origen fijo en noviembre de 2025 y con origen móvil, reestimando el modelo cada mes con el dato nuevo. La Gráfica~\ref{gra:validacion} muestra el origen fijo: los doce datos observados de inflación caen dentro del intervalo al 95\%.
+
+\grafica{gra:validacion}{Validación con origen fijo}{Pronóstico de dic-2025 a nov-2026 con datos hasta nov-2025; intervalos al 50, 80 y 95\%}{09_abanico_validacion}{la línea discontinua del panel inferior es el paseo aleatorio.}
+
+\begin{table}[H]
+\caption{Errores de pronóstico de la inflación por horizonte}\label{cua:horizonte}
+\subtitulo{Origen móvil, dic-2025 a nov-2026; puntos porcentuales}
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$h$ & Orígenes & RMSE Ref & RMSE paseo aleatorio & $U$ de Theil & Cobertura 95\% \\
+\midrule
+1 & 12 & 0.244 & 0.319 & 0.76 & 83\% \\
+2 & 11 & 0.507 & 0.583 & 0.87 & 64\% \\
+3 & 10 & 0.712 & 0.762 & 0.94 & 70\% \\
+4 & 9 & 0.806 & 0.828 & 0.97 & 89\% \\
+5 & 8 & 0.768 & 0.752 & 1.02 & 100\% \\
+6 & 7 & 0.658 & 0.647 & 1.02 & 100\% \\
+7 & 6 & 0.492 & 0.598 & 0.82 & 100\% \\
+8 & 5 & 0.356 & 0.517 & 0.69 & 100\% \\
+9 & 4 & 0.215 & 0.303 & 0.71 & 100\% \\
+10 & 3 & 0.273 & 0.208 & 1.31 & 100\% \\
+11 & 2 & 0.233 & 0.135 & 1.72 & 100\% \\
+12 & 1 & 0.043 & 0.078 & 0.54 & 100\% \\
+\midrule
+Origen fijo & 1 & 0.358 & 0.427 & 0.84 & 100\% \\
+\bottomrule
+\end{tabular}
+\pie{$U<1$: el modelo supera al paseo aleatorio. A partir de $h = 7$ hay seis orígenes o menos.}
+\end{table}
+
+El Cuadro~\ref{cua:horizonte} y la Gráfica~\ref{gra:horizonte} resumen los errores. El modelo tiene menor error que el paseo aleatorio de uno a cuatro meses. La ventaja es clara a uno y dos meses ($U = 0.76$ y $0.87$) y pequeña a tres y cuatro ($U = 0.94$ y $0.97$). A cinco y seis meses los dos empatan ($U = 1.02$). De siete meses en adelante hay pocos orígenes y los resultados cambian de signo, así que no permiten una conclusión firme. Con origen fijo, el RMSE de los doce meses es 0.358 pp contra 0.427 del paseo aleatorio.
+
+\grafica{gra:horizonte}{RMSE y U de Theil por horizonte}{Origen móvil, dic-2025 a nov-2026; inflación interanual en pp}{09_errores_horizonte}{entre paréntesis, el número de orígenes de cada horizonte.}
+
+La cobertura a uno, dos y tres meses (83\%, 64\% y 70\%) queda por debajo del 95\% nominal, lo que es congruente con el aumento reciente de la volatilidad. Los datos que se escapan son los de marzo y abril de 2026, cuando la inflación subió más de lo esperado (hasta 4.59\%), y los de junio a agosto, cuando bajó más de lo esperado (hasta 3.12\%). Por ventanas, con origen fijo el modelo subestimó la inflación de abril y mayo en 0.67 pp en promedio, cuando el paseo aleatorio falló por 0.40 pp; en cambio, de junio a septiembre su error medio fue de $-0.22$ pp, contra $-0.50$ pp del paseo aleatorio. Con origen móvil a un mes, el modelo acertó abril y mayo (error medio $-0.02$ pp) y en junio a septiembre su RMSE (0.31 pp) fue similar al del paseo aleatorio (0.34 pp).
+
+Con bootstrap de residuos, el ancho medio del intervalo al 95\% en la validación es 2.75 pp, prácticamente el mismo que el normal (2.74 pp); con reestimación de parámetros sube a 2.91 pp. Los tres cubren los doce datos.
+
+\conclusion{Ref supera con claridad al paseo aleatorio a uno y dos meses, y también en la trayectoria completa con origen fijo; a partir de tres meses la ventaja es pequeña o no existe.}
+
+\subsection{Cálculo del pronóstico a mano}
+Para mostrar cómo se obtiene el pronóstico, se calculan los tres primeros meses con el modelo reestimado con la muestra completa ($T$ = noviembre de 2026). Las intervenciones no cambian después de 2023, así que $\nabla\xi_t = 0$ y el componente determinista de $\nabla\ell_t$ es la constante del mes. Con $\hat\phi_1 = 0.3777$ y $\hat\sigma_a^2 = 0.0394$:
+\begin{align}
+\ell_T &= 499.8401, \qquad \nabla\ell_T = 0.7791, \qquad \hat\delta_{\mathrm{nov}} = 0.6368, \nonumber\\
+u_T &= \nabla\ell_T - \hat\delta_{\mathrm{nov}} = 0.1424, \label{eq:uT}\\
+\hat\ell_T(1) &= \ell_T + \hat\delta_{\mathrm{dic}} + \hat\phi_1u_T = 499.8401 + 0.4164 + 0.0538 = 500.3102, \label{eq:l1}\\
+\hat\ell_T(2) &= \hat\ell_T(1) + \hat\delta_{\mathrm{ene}} + \hat\phi_1^2u_T = 500.3102 + 0.4556 + 0.0203 = 500.7861, \nonumber\\
+\hat\ell_T(3) &= \hat\ell_T(2) + \hat\delta_{\mathrm{feb}} + \hat\phi_1^3u_T = 500.7861 + 0.3510 + 0.0077 = 501.1448. \nonumber
+\end{align}
+Los pesos $\psi$ de la ecuación \eqref{eq:psi} son $\psi_0 = 1$, $\psi_1 = 1+\hat\phi_1 = 1.3777$ y $\psi_2 = 1+\hat\phi_1+\hat\phi_1^2 = 1.5203$, de modo que
+\begin{align}
+\operatorname{Var}e_T(1) &= \hat\sigma_a^2 = 0.0394, \nonumber\\
+\operatorname{Var}e_T(2) &= \hat\sigma_a^2(1+\psi_1^2) = 0.1141, \nonumber\\
+\operatorname{Var}e_T(3) &= \hat\sigma_a^2(1+\psi_1^2+\psi_2^2) = 0.2050. \label{eq:var3}
+\end{align}
+El Cuadro~\ref{cua:mano} regresa a la escala del INPC con $\hat Z_T(h) = \exp\{\hat\ell_T(h)/100\}$ y calcula la inflación con el INPC observado de doce meses antes. Los valores coinciden con los del programa, que usa la misma recursión, y con el filtro de Kalman de statsmodels (diferencia máxima de $10^{-13}$).
+
+\begin{table}[H]
+\caption{Pronóstico de los tres primeros meses paso a paso}\label{cua:mano}
+\subtitulo{Modelo final con la muestra completa; INPC base 2Q jul 2018 = 100}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+ & dic-2026 ($h=1$) & ene-2027 ($h=2$) & feb-2027 ($h=3$) \\
+\midrule
+$\hat\delta$ del mes & 0.4164 & 0.4556 & 0.3510 \\
+$\hat\phi_1^h u_T$ & 0.0538 & 0.0203 & 0.0077 \\
+$\hat\ell_T(h)$ & 500.3102 & 500.7861 & 501.1448 \\
+$\psi_{h-1}$ & 1.0000 & 1.3777 & 1.5203 \\
+$\operatorname{Var}e_T(h)$ & 0.0394 & 0.1141 & 0.2050 \\
+$\hat Z_T(h)$ & 148.874 & 149.584 & 150.122 \\
+Intervalo al 95\% del INPC & [148.30, 149.45] & [148.60, 150.58] & [148.80, 151.46] \\
+INPC doce meses antes & 143.042 & 143.588 & 144.307 \\
+Inflación pronosticada (\%) & 4.08 & 4.18 & 4.03 \\
+\bottomrule
+\end{tabular}
+\pie{intervalo del INPC: $\exp\{[\hat\ell_T(h)\pm1.96\sqrt{\operatorname{Var}e_T(h)}]/100\}$.}
+\end{table}
+
+Para diciembre de 2027 ($h=13$) el denominador, el INPC de diciembre de 2026, también es pronóstico. Con la ecuación \eqref{eq:h13}, $\operatorname{Var}e_T(13) = 1.2146$, $\operatorname{Var}e_T(1) = 0.0394$ y la covarianza $\hat\sigma_a^2\psi_0\psi_{12} = 0.0632$, así que la varianza del logaritmo del cociente es $1.1274$ y su error estándar 1.062. La inflación pronosticada es $100(e^{3.7881/100}-1) = 3.86\%$, con intervalo al 95\% de $[1.72,\,6.04]\%$.
+
+\conclusion{el pronóstico se reproduce a mano con la ecuación en diferencias y los pesos $\psi$.}
+
+\subsection{Pronóstico hasta diciembre de 2027}
+Con la muestra completa el modelo conserva la estructura y falla los mismos dos supuestos (Cuadro~\ref{cua:supuestos}). Las Gráficas~\ref{gra:abanico_inpc} y~\ref{gra:abanico_pi} muestran los abanicos y el Cuadro~\ref{cua:pronostico} los valores.
+
+\grafica{gra:abanico_inpc}{Pronóstico del INPC}{Índice base 2Q jul 2018 = 100; intervalos normales al 50, 80 y 95\%}{10_abanico_inpc}{}
+
+\grafica{gra:abanico_pi}{Pronóstico de la inflación interanual}{Variación anual del INPC en \%; intervalos normales al 50, 80 y 95\%}{10_abanico_inflacion}{la franja gris es el intervalo de 2\% a 4\% alrededor de la meta de 3\% del Banco de México.}
+
+\begin{table}[H]
+\caption{Pronóstico del INPC y de la inflación interanual}\label{cua:pronostico}
+\subtitulo{Mediana e intervalo al 95\%; dic-2026 a dic-2027}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Mes & INPC & Intervalo 95\% & Inflación (\%) & Intervalo 95\% \\
+\midrule
+dic-2026 & 148.87 & [148.30, 149.45] & 4.08 & [3.67, 4.48] \\
+ene-2027 & 149.58 & [148.60, 150.58] & 4.18 & [3.49, 4.87] \\
+feb-2027 & 150.12 & [148.80, 151.46] & 4.03 & [3.11, 4.96] \\
+mar-2027 & 150.72 & [149.10, 152.35] & 3.55 & [2.44, 4.68] \\
+abr-2027 & 150.70 & [148.84, 152.59] & 3.34 & [2.06, 4.63] \\
+may-2027 & 150.40 & [148.32, 152.50] & 3.35 & [1.92, 4.79] \\
+jun-2027 & 150.74 & [148.46, 153.06] & 3.87 & [2.29, 5.46] \\
+jul-2027 & 151.35 & [148.88, 153.86] & 4.26 & [2.55, 5.99] \\
+ago-2027 & 151.73 & [149.08, 154.43] & 4.31 & [2.49, 6.16] \\
+sep-2027 & 152.23 & [149.41, 155.10] & 4.21 & [2.28, 6.18] \\
+oct-2027 & 153.00 & [150.02, 156.05] & 4.06 & [2.03, 6.14] \\
+nov-2027 & 153.98 & [150.83, 157.20] & 3.92 & [1.79, 6.09] \\
+dic-2027 & 154.62 & [151.32, 158.00] & 3.86 & [1.72, 6.04] \\
+\bottomrule
+\end{tabular}
+\pie{a $h = 13$ (dic-2027) el intervalo de la inflación usa la varianza exacta de la ecuación \eqref{eq:h13}.}
+\end{table}
+
+La inflación pronosticada para diciembre de 2026 es 4.08\%, con intervalo de $[3.67,\,4.48]\%$, por arriba del intervalo de variabilidad de Banxico. Durante 2027 baja a 3.3\% en abril y mayo, por la estacionalidad de los subsidios eléctricos, y vuelve a 4.3\% en el verano. Para diciembre de 2027 el pronóstico es 3.86\% con intervalo de $[1.72,\,6.04]\%$: el escenario central queda dentro de la banda de 2\% a 4\%, pero el intervalo incluye tanto valores cercanos a 2\% como mayores a 6\%. Con bootstrap de residuos el intervalo de diciembre de 2027 es $[1.69,\,6.02]\%$, y con reestimación de parámetros, $[1.53,\,6.17]\%$: la conclusión no cambia.
+
+\conclusion{el modelo espera una inflación cercana a 4\% durante 2027, en el límite superior de la banda de Banxico, con una incertidumbre que a un año abarca más de cuatro puntos porcentuales.}
+
+%=== 4. Conclusiones =========================================
+\section{Conclusiones}
+
+\subsection{Respuesta a la pregunta}
+Un modelo univariado del INPC tiene ventaja clara a uno y dos meses, con un RMSE 24\% y 13\% menor que el del paseo aleatorio. A tres y cuatro meses la ventaja se reduce a 6\% y 3\%. A cinco y seis meses empata con la regla ingenua, y más allá la validación tiene muy pocos orígenes para distinguir. En la trayectoria completa de doce meses con origen fijo, el modelo tuvo un error 16\% menor que el paseo aleatorio.
+
+\subsection{Hipótesis}
+La primera parte se sostiene: el logaritmo del INPC es integrado de orden uno y su estacionalidad es determinista (HEGY y OCSB rechazan $\nabla_{12}$, y las constantes mensuales capturan el patrón). La segunda se sostiene a medias: el modelo supera al paseo aleatorio en horizontes cortos, como se esperaba, pero a doce meses la evidencia no permite afirmar que pierda, porque solo hay un origen y en el origen fijo el modelo fue mejor.
+
+\subsection{Reflexión}
+\begin{itemize}
+  \item La pregunta de si la estacionalidad es determinista o estocástica cambió el resultado más que cualquier ajuste de órdenes ARMA: el modelo aerolínea y el SAR(1) tenían errores mucho mayores a seis y doce meses.
+  \item Las formas de intervención deben elegirse con lo que pasó en la economía y con los errores desde $I-1$, no solo con el BIC. Un escalón en abril de 2020 tenía buen ajuste, pero implicaba una caída permanente de precios que no ocurrió.
+  \item Un buen ajuste dentro de la muestra no garantiza intervalos bien calibrados fuera de ella: la cobertura a uno y dos meses quedó por debajo del 95\% en 2026.
+\end{itemize}
+
+\subsection{Limitaciones}
+\begin{itemize}
+  \item La ventana de validación también se usó para comparar especificaciones, así que su error es optimista como medida del error futuro.
+  \item La validación tiene solo doce meses; a horizontes largos hay muy pocos orígenes. Las diferencias con el paseo aleatorio no se contrastaron con una prueba formal.
+  \item La volatilidad de los residuos crece con el tiempo, así que los intervalos pueden ser angostos para los meses recientes. Quedan además dos atípicos sin causa documentada.
+  \item El modelo no incluye tipo de cambio, precios de energéticos ni expectativas, que explican parte de los choques de 2021--2023.
+  \item El cambio de deriva de 2021--2023 se identificó después de ocurrido; un modelo univariado no puede anticipar un episodio así.
+\end{itemize}
+
+\subsection{Trabajo futuro}
+\begin{itemize}
+  \item Extender el modelo con una función de transferencia (Guerrero, cap. 8) que incluya el tipo de cambio o los precios de energéticos.
+  \item Actualizar el pronóstico con el dato de diciembre de 2026 y medir el error del primer mes.
+  \item Modelar la varianza con un componente condicional si la heterocedasticidad persiste con más datos.
+\end{itemize}
+
+%=== Referencias =============================================
+\begin{thebibliography}{99}
+\bibitem{guerrero} Guerrero, V. M. (2003). \textit{Análisis estadístico de series de tiempo económicas} (2a ed.). México: Thomson.
+\bibitem{banxico_sie} Banco de México. Sistema de Información Económica: Índice Nacional de Precios al Consumidor, serie SP1. Consultado el 17 de diciembre de 2026.
+\bibitem{banxico_meta} Banco de México. Régimen de objetivos de inflación: meta de 3\% con intervalo de variabilidad de $\pm1$ punto porcentual, vigente desde 2003. \url{https://www.banxico.org.mx}. Consultado el 18 de diciembre de 2026.
+\bibitem{banxico_it2017} Banco de México (2017). \textit{Informe Trimestral Enero--Marzo 2017}. Ciudad de México: Banco de México.
+\bibitem{inegi_2020} INEGI (2020). Índice Nacional de Precios al Consumidor, abril de 2020. Comunicado de prensa 207/20, 7 de mayo de 2020.
+\bibitem{inegi_2026} INEGI (2026). Índice Nacional de Precios al Consumidor, primera quincena de mayo de 2026 y primera quincena de octubre de 2026. Comunicados de prensa.
+\bibitem{box_jenkins} Box, G. E. P. y Jenkins, G. M. (1976). \textit{Time Series Analysis: Forecasting and Control} (ed. rev.). San Francisco: Holden-Day.
+\bibitem{boxcox} Box, G. E. P. y Cox, D. R. (1964). An analysis of transformations. \textit{Journal of the Royal Statistical Society, Series B}, 26(2), 211--252.
+\bibitem{box_tiao} Box, G. E. P. y Tiao, G. C. (1975). Intervention analysis with applications to economic and environmental problems. \textit{Journal of the American Statistical Association}, 70(349), 70--79.
+\bibitem{dickey_fuller} Dickey, D. A. y Fuller, W. A. (1979). Distribution of the estimators for autoregressive time series with a unit root. \textit{Journal of the American Statistical Association}, 74(366), 427--431.
+\bibitem{kpss} Kwiatkowski, D., Phillips, P. C. B., Schmidt, P. y Shin, Y. (1992). Testing the null hypothesis of stationarity against the alternative of a unit root. \textit{Journal of Econometrics}, 54(1--3), 159--178.
+\bibitem{hegy} Hylleberg, S., Engle, R. F., Granger, C. W. J. y Yoo, B. S. (1990). Seasonal integration and cointegration. \textit{Journal of Econometrics}, 44(1--2), 215--238.
+\bibitem{franses} Franses, P. H. (1991). Seasonality, non-stationarity and the forecasting of monthly time series. \textit{International Journal of Forecasting}, 7(2), 199--208.
+\bibitem{ocsb} Osborn, D. R., Chui, A. P. L., Smith, J. P. y Birchenhall, C. R. (1988). Seasonality and the order of integration for consumption. \textit{Oxford Bulletin of Economics and Statistics}, 50(4), 361--377.
+\bibitem{ljung_box} Ljung, G. M. y Box, G. E. P. (1978). On a measure of lack of fit in time series models. \textit{Biometrika}, 65(2), 297--303.
+\bibitem{breusch_pagan} Breusch, T. S. y Pagan, A. R. (1979). A simple test for heteroscedasticity and random coefficient variation. \textit{Econometrica}, 47(5), 1287--1294.
+\bibitem{shapiro_wilk} Shapiro, S. S. y Wilk, M. B. (1965). An analysis of variance test for normality (complete samples). \textit{Biometrika}, 52(3--4), 591--611.
+\bibitem{anderson_darling} Anderson, T. W. y Darling, D. A. (1954). A test of goodness of fit. \textit{Journal of the American Statistical Association}, 49(268), 765--769.
+\bibitem{jarque_bera} Jarque, C. M. y Bera, A. K. (1987). A test for normality of observations and regression residuals. \textit{International Statistical Review}, 55(2), 163--172.
+\bibitem{efron} Efron, B. (1979). Bootstrap methods: another look at the jackknife. \textit{The Annals of Statistics}, 7(1), 1--26.
+\bibitem{statsmodels} Seabold, S. y Perktold, J. (2010). Statsmodels: econometric and statistical modeling with Python. En \textit{Proceedings of the 9th Python in Science Conference}, 92--96.
+\end{thebibliography}
+
+\end{document}

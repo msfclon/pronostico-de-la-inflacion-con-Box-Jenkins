@@ -1,0 +1,2 @@
+﻿modelo,sigma2_a,loglik,k,n,AIC,BIC,convergio
+"ARIMA(1,1,0) + indicadoras mensuales",0.0625512,-4.36782,14,130,36.7356,76.8811,True

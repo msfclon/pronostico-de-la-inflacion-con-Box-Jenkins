@@ -1,0 +1,4 @@
+﻿evidencia,apunta_a_determinista,detalle
+FAC estacional sin decaimiento geométrico,True,"r(12,24,36,48) = 0.37, 0.23, 0.21, 0.31; SAR(1): 0.37, 0.14, 0.05, 0.02"
+"SARMA(1,1) estacional con Φ y Θ cerca de 1",True,"Φ1 = 0.997, Θ1 = 0.946"
+Patrón mensual estable (interacción no significativa),True,"F(11, 82) = 1.28, p = 0.248"

@@ -1,0 +1,12 @@
+﻿modelo,especificacion,sigma2_a,loglik,k,n,AIC,BIC,convergio
+A,"SARIMA(1,1,0)(1,0,0)12 + escalón 2017-01, escalón 2020-04",0.0636103,-6.3159,6,130,24.6318,41.837,True
+B,"SARIMA(0,1,1)(1,0,0)12 + escalón 2017-01, escalón 2020-04",0.061513,-4.0748,6,130,20.1496,37.3548,True
+C,"SARIMA(1,1,0)(2,0,0)12 + pulso 2017-01, escalón 2020-04",0.0674506,-10.304,7,130,34.608,54.6808,True
+D,"SARIMA(0,1,1)(2,0,0)12 + escalón 2017-01, escalón 2020-04",0.0581148,-1.10389,7,130,16.2078,36.2805,True
+E,"SARIMA(1,1,0)(1,0,1)12 + decaimiento 2017-01, gradual 2020-04, decaimiento 2020-05",0.0501072,3.05968,11,130,15.8806,47.4235,True
+F,"SARIMA(0,1,1)(1,0,1)12 + escalón 2017-01, pulso 2020-04",0.0508426,3.52086,7,130,6.95827,27.031,True
+G,"SARIMA(0,1,1)(0,1,1)12 + escalón 2017-01, escalón 2020-05",0.0558057,-6.01807,5,118,22.0361,35.8896,True
+H,"SARIMA(1,1,0)(0,1,1)12 + pulso 2017-01, escalón 2020-05",0.0563701,-12.1753,5,118,34.3507,48.2041,True
+Ref,"ARIMA(1,1,0) + indicadoras mensuales + escalón 2017-01, escalón 2020-04",0.0431254,19.7579,16,130,-7.5158,38.3647,True
+E+deriva,"SARIMA(1,1,0)(1,0,1)12 + decaimiento 2017-01, gradual 2020-04, decaimiento 2020-05, cambio temporal de deriva 2021-01",0.0466378,7.55482,12,130,8.89035,43.3008,True
+F+deriva,"SARIMA(0,1,1)(1,0,1)12 + escalón 2017-01, pulso 2020-04, cambio temporal de deriva 2021-01",0.0454116,9.43871,8,130,-2.87741,20.0629,True

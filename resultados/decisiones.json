@@ -1,0 +1,183 @@
+{
+  "lambda_": 0.0,
+  "lambda_motivo": "fijada en config.py",
+  "lambda_hat": 0.45,
+  "lambda_ic": [
+    -0.25,
+    1.15
+  ],
+  "d": 1,
+  "D": 0,
+  "constante": true,
+  "media_diferenciada": 0.3793739661372141,
+  "F_meses": 7.627072751859748,
+  "F_meses_p": 8.086070624134443e-10,
+  "tipo_estacionalidad": "determinista",
+  "pares_hegy_no_rechazados": [
+    "F_Π5Π6"
+  ],
+  "ocsb_conclusion": "solo ∇",
+  "fac_significativa": [
+    1
+  ],
+  "facp_significativa": [
+    1,
+    7,
+    24,
+    28
+  ],
+  "spec_base": {
+    "orden": [
+      1,
+      1,
+      0
+    ],
+    "estacional": [
+      0,
+      0,
+      0
+    ],
+    "constante": false,
+    "intervenciones": [],
+    "mensuales": true
+  },
+  "atipicos_base": [
+    "2017-01-01",
+    "2020-04-01",
+    "2020-05-01"
+  ],
+  "spec_final": {
+    "orden": [
+      1,
+      1,
+      0
+    ],
+    "estacional": [
+      0,
+      0,
+      0
+    ],
+    "constante": false,
+    "intervenciones": [
+      {
+        "fecha": "2017-01-01",
+        "forma": "escalon"
+      },
+      {
+        "fecha": "2020-04-01",
+        "forma": "pulso"
+      },
+      {
+        "fecha": "2021-01-01",
+        "forma": "deriva",
+        "fin": "2023-12-01"
+      }
+    ],
+    "mensuales": true
+  },
+  "modelo_final": "Ref",
+  "cociente_sigma": 0.783067827947767,
+  "forma_gasolinazo": "escalón ene-17",
+  "forma_pandemia": "pulso abr-20",
+  "persistencia": {
+    "2017": "permanente",
+    "2020": "transitorio"
+  },
+  "deriva_evidencia": true,
+  "fallas_entrenamiento": 2,
+  "normalidad": {
+    "Ref": {
+      "normal_aproximada": true,
+      "usar_bootstrap": false,
+      "sesgo": -0.1944876487894024,
+      "sesgo_p": 0.3653113820134519,
+      "curtosis": 0.31643076403997794,
+      "curtosis_p": 0.4614553497945607,
+      "SW_p": 0.8495227816378759,
+      "AD_p": 0.6274991147929322,
+      "JB_p": 0.5061324827946145,
+      "regla_±1": 70.76923076923077,
+      "regla_±2": 94.61538461538461,
+      "regla_±3": 100.0
+    }
+  },
+  "usar_bootstrap": false,
+  "validacion": {
+    "Ref | Origen fijo (h = 1 a 12) | INPC (puntos)": {
+      "RMSE": 0.5006517716873093,
+      "MAE": 0.4114416884882009,
+      "cobertura_95": 100.0,
+      "U_Theil": null
+    },
+    "Ref | Origen fijo (h = 1 a 12) | Inflación (pp)": {
+      "RMSE": 0.3578767995998643,
+      "MAE": 0.2940157030346049,
+      "cobertura_95": 100.0,
+      "U_Theil": 0.8375631223287042
+    },
+    "Paseo aleatorio | Origen fijo (h = 1 a 12) | Inflación (pp)": {
+      "RMSE": 0.42728337728725174,
+      "MAE": 0.3363978333333333,
+      "cobertura_95": null,
+      "U_Theil": null
+    },
+    "Ref | Origen móvil (h = 1) | INPC (puntos)": {
+      "RMSE": 0.3416574387284253,
+      "MAE": 0.261324974674442,
+      "cobertura_95": 83.33333333333334,
+      "U_Theil": null
+    },
+    "Ref | Origen móvil (h = 1) | Inflación (pp)": {
+      "RMSE": 0.24414375464810606,
+      "MAE": 0.18662095832729478,
+      "cobertura_95": 83.33333333333334,
+      "U_Theil": 0.7644495489880531
+    },
+    "Paseo aleatorio | Origen móvil (h = 1) | Inflación (pp)": {
+      "RMSE": 0.3193719650581174,
+      "MAE": 0.26925408333333334,
+      "cobertura_95": null,
+      "U_Theil": null
+    }
+  },
+  "U_por_h": {
+    "1": 0.7644495489880531,
+    "2": 0.8707020616799185,
+    "3": 0.9352176628057518,
+    "4": 0.9735931826033414,
+    "5": 1.0213760405868662,
+    "6": 1.017306442439776,
+    "7": 0.8229446053000968,
+    "8": 0.688376128021907,
+    "9": 0.7101543293020661,
+    "10": 1.3137485540853409,
+    "11": 1.7221033781570663,
+    "12": 0.5432202556427272
+  },
+  "pronostico_final": {
+    "2026-12": {
+      "inflacion": 4.077314096844931,
+      "li_95": 3.673424258767022,
+      "ls_95": 4.482777404714833,
+      "inpc": 148.87427163040894
+    },
+    "2027-12": {
+      "inflacion": 3.860762172865928,
+      "li_95": 1.7216402614690818,
+      "ls_95": 6.0448680477542815,
+      "inpc": 154.62195319464544
+    }
+  },
+  "fallas_muestra_completa": 2,
+  "supuestos_fallan_completa": [
+    "Varianza constante",
+    "Sin atípicos"
+  ],
+  "criterios_completa": {
+    "loglik": 28.12335637635212,
+    "k": 17,
+    "n": 142,
+    "AIC": -22.24671275270424,
+    "BIC": 28.002347226517188
+  }
+}

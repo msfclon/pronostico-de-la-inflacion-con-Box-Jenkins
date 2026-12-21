@@ -1,0 +1,28 @@
+# Entorno virtual y archivos de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Configuración del editor
+.vscode/
+.idea/
+
+# Documentos de trabajo y figuras de las especificaciones alternativas
+historial/
+resultados_*/figuras/
+
+# Archivos temporales de Excel y del sistema
+~$*.xlsx
+.DS_Store
+Thumbs.db
+
+# Archivos auxiliares de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv

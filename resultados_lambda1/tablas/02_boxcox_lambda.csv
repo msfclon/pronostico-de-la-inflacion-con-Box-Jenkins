@@ -1,0 +1,3 @@
+﻿modelo_trabajo,lambda_hat,li_95,ls_95,contiene_1,contiene_0
+∇T(Z) = mu + a,0.45,-0.25,1.15,True,True
+∇∇12 T(Z) = a,1.02,0.04,2,True,False

@@ -1,0 +1,13 @@
+﻿,"A: SARIMA(1,1,0)(1,0,0)12 + escalón 2017-01, escalón 2020-04"
+1. Media cero,Sí (p = 0.850)
+2. Varianza constante,Sí (BP p = 0.374)
+3. Normalidad,No (SW p = 0.064; AD p = 0.008; JB p = 0.272)
+4. Independencia,Sí (LB p = 0.31/0.21/0.14; DW = 1.87)
+5. Parsimonia,Sí (todos significativos)
+6. Admisibilidad,Sí (módulo mín. = 2.343)
+7. Estabilidad,Sí (máx. |r| = 0.48)
+8. Sin atípicos,Sí (máx. |e*| = 2.82)
+Supuestos que fallan,1
+Parámetros ARMA,2
+AIC,27.574
+BIC,45.309

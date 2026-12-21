@@ -1,0 +1,25 @@
+﻿modelo,ventana,validacion,n,RMSE_pi,error_medio_pi
+A,abr–may 2026,Origen fijo,2,0.2849,0.00226139
+A,abr–may 2026,Origen móvil (h = 1),2,0.449153,-0.445216
+A,jun–sep 2026,Origen fijo,4,1.16645,-1.15746
+A,jun–sep 2026,Origen móvil (h = 1),4,0.216891,-0.0583065
+B,abr–may 2026,Origen fijo,2,0.286591,0.0289915
+B,abr–may 2026,Origen móvil (h = 1),2,0.396647,-0.396539
+B,jun–sep 2026,Origen fijo,4,1.14746,-1.13792
+B,jun–sep 2026,Origen móvil (h = 1),4,0.23618,-0.108841
+D,abr–may 2026,Origen fijo,2,0.223481,0.0511679
+D,abr–may 2026,Origen móvil (h = 1),2,0.312283,-0.308329
+D,jun–sep 2026,Origen fijo,4,1.14075,-1.12341
+D,jun–sep 2026,Origen móvil (h = 1),4,0.289595,-0.123887
+G,abr–may 2026,Origen fijo,2,0.292172,0.288861
+G,abr–may 2026,Origen móvil (h = 1),2,0.0517664,-0.0430684
+G,jun–sep 2026,Origen fijo,4,0.859387,-0.82218
+G,jun–sep 2026,Origen móvil (h = 1),4,0.3142,-0.189748
+Ref,abr–may 2026,Origen fijo,2,0.300964,0.293271
+Ref,abr–may 2026,Origen móvil (h = 1),2,0.148573,-0.134995
+Ref,jun–sep 2026,Origen fijo,4,0.849841,-0.814544
+Ref,jun–sep 2026,Origen móvil (h = 1),4,0.309563,-0.138675
+Paseo aleatorio,abr–may 2026,Origen fijo,2,0.469648,0.394534
+Paseo aleatorio,abr–may 2026,Origen móvil (h = 1),2,0.37334,-0.323913
+Paseo aleatorio,jun–sep 2026,Origen fijo,4,0.514655,-0.499117
+Paseo aleatorio,jun–sep 2026,Origen móvil (h = 1),4,0.334654,-0.12105

@@ -1,0 +1,4 @@
+﻿evento,fecha,C,H,critico,valor_p,rechaza,decision,persistencia
+Gasolinazo,2017-01-01,22.0669,12,21.0261,0.0367766,True,Se rechaza H0 al 5%,permanente
+Pandemia,2020-04-01,31.8932,12,21.0261,0.00143728,True,Se rechaza H0 al 5%,transitorio
+Deriva 2021–2023,2021-01-01,15.789,12,21.0261,0.201092,False,No se rechaza H0 al 5%,permanente

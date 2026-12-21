@@ -1,0 +1,232 @@
+{
+  "lambda_": 0.0,
+  "lambda_motivo": "fijada en config.py",
+  "lambda_hat": 0.45,
+  "lambda_ic": [
+    -0.25,
+    1.15
+  ],
+  "d": 1,
+  "D": 0,
+  "constante": true,
+  "media_diferenciada": 0.3793739661372141,
+  "F_meses": 7.627072751859748,
+  "F_meses_p": 8.086070624134443e-10,
+  "candidatos": {
+    "A": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        1,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": []
+    },
+    "B": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        1,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": []
+    },
+    "C": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        2,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": []
+    },
+    "D": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        2,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": []
+    },
+    "E": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        1,
+        0,
+        1
+      ],
+      "constante": true,
+      "intervenciones": []
+    },
+    "F": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        1,
+        0,
+        1
+      ],
+      "constante": true,
+      "intervenciones": []
+    }
+  },
+  "modelo_base": "B",
+  "spec_base": {
+    "orden": [
+      0,
+      1,
+      1
+    ],
+    "estacional": [
+      1,
+      0,
+      0
+    ],
+    "constante": true,
+    "intervenciones": []
+  },
+  "atipicos_paso6": [
+    "2017-01-01",
+    "2020-04-01",
+    "2020-05-01"
+  ],
+  "atipicos_base": [
+    "2017-01-01",
+    "2020-04-01"
+  ],
+  "intervenciones": [
+    {
+      "fecha": "2017-01-01",
+      "forma": "escalon"
+    },
+    {
+      "fecha": "2020-04-01",
+      "forma": "escalon"
+    }
+  ],
+  "spec_final": {
+    "orden": [
+      1,
+      1,
+      0
+    ],
+    "estacional": [
+      1,
+      0,
+      0
+    ],
+    "constante": true,
+    "intervenciones": [
+      {
+        "fecha": "2017-01-01",
+        "forma": "escalon"
+      },
+      {
+        "fecha": "2020-04-01",
+        "forma": "escalon"
+      }
+    ]
+  },
+  "modelo_final": "A",
+  "cociente_sigma": 0.8330509259819242,
+  "normal_aproximada": true,
+  "usar_bootstrap": false,
+  "sesgo": -0.3075856602746884,
+  "sesgo_p": 0.15222015348108447,
+  "curtosis": 0.31154804016341675,
+  "curtosis_p": 0.4683976757975259,
+  "validacion": {
+    "Origen fijo (h = 1 a 12) | INPC (puntos)": {
+      "RMSE": 1.0799370441722258,
+      "MAE": 0.893796854191154,
+      "MAPE": 0.6132364767434978,
+      "cobertura_95": 100.0,
+      "U_Theil": NaN
+    },
+    "Origen fijo (h = 1 a 12) | Inflación (pp)": {
+      "RMSE": 0.7662881001878961,
+      "MAE": 0.6351064211858367,
+      "MAPE": 18.0133821350025,
+      "cobertura_95": 100.0,
+      "U_Theil": 1.7933955330837503
+    },
+    "Origen móvil (h = 1) | INPC (puntos)": {
+      "RMSE": 0.3998383203910328,
+      "MAE": 0.3396973117111557,
+      "MAPE": 0.23340750154171494,
+      "cobertura_95": 100.0,
+      "U_Theil": NaN
+    },
+    "Origen móvil (h = 1) | Inflación (pp)": {
+      "RMSE": 0.2857142034711781,
+      "MAE": 0.2425924292245838,
+      "MAPE": 6.237533264614064,
+      "cobertura_95": 100.0,
+      "U_Theil": 0.894612660880192
+    },
+    "Origen fijo (h = 1 a 12) | Inflación (pp), paseo aleatorio": {
+      "RMSE": 0.42728337728725174,
+      "MAE": 0.3363978333333333,
+      "MAPE": 9.03495124847939,
+      "cobertura_95": NaN,
+      "U_Theil": NaN
+    },
+    "Origen móvil (h = 1) | Inflación (pp), paseo aleatorio": {
+      "RMSE": 0.3193719650581174,
+      "MAE": 0.26925408333333334,
+      "MAPE": 7.147604933551081,
+      "cobertura_95": NaN,
+      "U_Theil": NaN
+    }
+  },
+  "pronostico_final": {
+    "2026-12": {
+      "inflacion": 4.071094221699134,
+      "li_95": 3.554511668010618,
+      "ls_95": 4.590253751807993,
+      "inpc": 148.8653745966029
+    },
+    "2027-12": {
+      "inflacion": 4.431586232553508,
+      "li_95": 1.4489383021474733,
+      "ls_95": 7.501925456980385,
+      "inpc": 155.46247204226515
+    }
+  },
+  "fallas_muestra_completa": 1,
+  "criterios_completa": {
+    "loglik": -7.786878444426111,
+    "k": 6,
+    "n": 142,
+    "AIC": 27.573756888852223,
+    "BIC": 45.30871923445979
+  }
+}

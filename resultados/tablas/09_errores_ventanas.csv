@@ -1,0 +1,9 @@
+﻿ventana,validacion,modelo,n,RMSE_pi,error_medio_pi
+abr–may 2026,Origen fijo,Ref,2,0.666365,0.66635
+abr–may 2026,Origen fijo,Paseo aleatorio,2,0.469648,0.394534
+abr–may 2026,Origen móvil (h = 1),Ref,2,0.0730763,-0.0243528
+abr–may 2026,Origen móvil (h = 1),Paseo aleatorio,2,0.37334,-0.323913
+jun–sep 2026,Origen fijo,Ref,4,0.292118,-0.223355
+jun–sep 2026,Origen fijo,Paseo aleatorio,4,0.514655,-0.499117
+jun–sep 2026,Origen móvil (h = 1),Ref,4,0.313876,-0.137496
+jun–sep 2026,Origen móvil (h = 1),Paseo aleatorio,4,0.334654,-0.12105

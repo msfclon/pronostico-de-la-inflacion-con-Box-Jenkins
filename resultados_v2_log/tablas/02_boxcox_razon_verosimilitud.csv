@@ -1,0 +1,6 @@
+﻿lambda_0,transformacion,RV,valor_p,decision
+1,Ninguna,2.3226,0.127507,No se rechaza H0 al 5%
+0,Logaritmo,1.56057,0.211581,No se rechaza H0 al 5%
+0.5,Raíz cuadrada,0.0179082,0.893544,No se rechaza H0 al 5%
+-0.5,Inversa de la raíz,6.8073,0.0090786,Se rechaza H0 al 5%
+-1,Inversa,15.4584,8.43433e-05,Se rechaza H0 al 5%

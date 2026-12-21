@@ -1,0 +1,2 @@
+﻿periodo,n,media_residuos,t,valor_p,positivos_%,evidencia,decision,omega_deriva,ee_deriva,p_deriva,BIC_con,BIC_sin,atipicos_con,atipicos_sin,fallas_con,fallas_sin,BP_p_con,BP_p_sin,adopta
+2021-01 a 2023-12,36,0.0897628,2.8075,0.00810735,69.4444,True,Se rechaza H0 al 5%,0.217346,0.0575771,0.000160089,27.9038,34.3588,1,1,2,2,0.0251288,0.0315932,True

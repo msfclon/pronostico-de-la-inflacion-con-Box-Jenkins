@@ -1,0 +1,4 @@
+﻿modelo,especificacion,parametro_extra,estimacion_extra,ee_extra,p_extra,phi1,loglik,LR,LR_p,AIC,BIC,sigma_a_dentro,RMSE_fuera_log_h1,RMSE_pi_h1,cobertura_95_pi_h1,cociente_fuera_dentro
+Ref,"ARIMA(1,1,0) + indicadoras mensuales",,,,,0.354051,27.4221,,,-20.8443,27.9038,0.195847,0.235094,0.244144,83.3333,1.2004
+AR(2),"ARIMA(2,1,0) + indicadoras mensuales",φ2,-0.107763,0.0895831,0.228998,0.394404,28.137,1.42976,0.231804,-20.274,31.3416,0.194754,0.219909,0.228425,83.3333,1.12916
+"ARMA(1,1)","ARIMA(1,1,1) + indicadoras mensuales",θ1,-0.399342,0.224708,0.0755413,0.0106979,28.5056,2.16687,0.141013,-21.0112,30.6045,0.194186,0.224978,0.233682,83.3333,1.15857

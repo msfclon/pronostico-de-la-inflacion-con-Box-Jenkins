@@ -1,0 +1,7 @@
+﻿modelo,validacion,escala,RMSE,MAE,sesgo,cobertura_95,U_Theil
+Ref,Origen fijo (h = 1 a 12),INPC (puntos),0.500652,0.411442,0.0329419,100,
+Ref,Origen fijo (h = 1 a 12),Inflación (pp),0.357877,0.294016,0.0239505,100,0.837563
+Paseo aleatorio,Origen fijo (h = 1 a 12),Inflación (pp),0.427283,0.336398,-0.0232702,,
+Ref,Origen móvil (h = 1),INPC (puntos),0.341657,0.261325,0.0108799,83.3333,
+Ref,Origen móvil (h = 1),Inflación (pp),0.244144,0.186621,0.00774255,83.3333,0.76445
+Paseo aleatorio,Origen móvil (h = 1),Inflación (pp),0.319372,0.269254,0.00652225,,

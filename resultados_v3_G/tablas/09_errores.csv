@@ -1,0 +1,23 @@
+﻿modelo,validacion,escala,RMSE,MAE,MAPE,sesgo,cobertura_95,U_Theil
+A,Origen fijo (h = 1 a 12),INPC (puntos),1.07994,0.893797,0.613236,-0.721467,100,
+A,Origen fijo (h = 1 a 12),Inflación (pp),0.766288,0.635106,18.0134,-0.511429,100,1.7934
+Paseo aleatorio,Origen fijo (h = 1 a 12),Inflación (pp),0.427283,0.336398,9.03495,-0.0232702,,
+A,Origen móvil (h = 1),INPC (puntos),0.399838,0.339697,0.233408,-0.0214747,100,
+A,Origen móvil (h = 1),Inflación (pp),0.285714,0.242592,6.23753,-0.0158373,100,0.894613
+Paseo aleatorio,Origen móvil (h = 1),Inflación (pp),0.319372,0.269254,7.1476,0.00652225,,
+B,Origen fijo (h = 1 a 12),INPC (puntos),1.06587,0.886463,0.608277,-0.70222,100,
+B,Origen fijo (h = 1 a 12),Inflación (pp),0.756414,0.630009,17.8419,-0.497787,100,1.77029
+B,Origen móvil (h = 1),INPC (puntos),0.399063,0.339423,0.233336,-0.0334712,100,
+B,Origen móvil (h = 1),Inflación (pp),0.285308,0.24251,6.24463,-0.0243362,100,0.893341
+D,Origen fijo (h = 1 a 12),INPC (puntos),1.05548,0.884985,0.607691,-0.731988,100,
+D,Origen fijo (h = 1 a 12),Inflación (pp),0.749274,0.629323,17.8748,-0.519528,100,1.75358
+D,Origen móvil (h = 1),INPC (puntos),0.397018,0.35542,0.244412,-0.0292382,91.6667,
+D,Origen móvil (h = 1),Inflación (pp),0.283741,0.253827,6.68548,-0.0213826,91.6667,0.888436
+G,Origen fijo (h = 1 a 12),INPC (puntos),0.891695,0.777291,0.533334,-0.611773,100,
+G,Origen fijo (h = 1 a 12),Inflación (pp),0.632398,0.552578,15.4656,-0.43407,100,1.48004
+G,Origen móvil (h = 1),INPC (puntos),0.326217,0.219109,0.15103,-0.057655,91.6667,
+G,Origen móvil (h = 1),Inflación (pp),0.233272,0.156692,4.24742,-0.04121,91.6667,0.73041
+Ref,Origen fijo (h = 1 a 12),INPC (puntos),0.881035,0.762134,0.522642,-0.573983,100,
+Ref,Origen fijo (h = 1 a 12),Inflación (pp),0.624494,0.541557,15.1256,-0.406781,100,1.46155
+Ref,Origen móvil (h = 1),INPC (puntos),0.334266,0.260097,0.179161,-0.0417273,91.6667,
+Ref,Origen móvil (h = 1),Inflación (pp),0.238944,0.185918,5.00826,-0.0298493,91.6667,0.748167

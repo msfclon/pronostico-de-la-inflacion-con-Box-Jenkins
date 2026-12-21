@@ -1,0 +1,947 @@
+{
+  "lambda_": 0.0,
+  "lambda_motivo": "fijada en config.py",
+  "lambda_hat": 0.45,
+  "lambda_ic": [
+    -0.25,
+    1.15
+  ],
+  "d": 1,
+  "D": 0,
+  "constante": true,
+  "media_diferenciada": 0.3793739661372141,
+  "F_meses": 7.627072751859748,
+  "F_meses_p": 8.086070624134443e-10,
+  "tipo_estacionalidad": "determinista",
+  "pares_hegy_no_rechazados": [
+    "F_Π5Π6"
+  ],
+  "ocsb_conclusion": "solo ∇",
+  "candidatos": {
+    "A": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        1,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "B": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        1,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "C": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        2,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "D": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        2,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "E": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        1,
+        0,
+        1
+      ],
+      "constante": true,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "F": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        1,
+        0,
+        1
+      ],
+      "constante": true,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "G": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        0,
+        1,
+        1
+      ],
+      "constante": false,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "H": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        0,
+        1,
+        1
+      ],
+      "constante": false,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "Ref": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        0,
+        0,
+        0
+      ],
+      "constante": false,
+      "intervenciones": [],
+      "mensuales": true
+    }
+  },
+  "finalistas": [
+    "B",
+    "A",
+    "C",
+    "H",
+    "G",
+    "D",
+    "E",
+    "F"
+  ],
+  "atipicos_paso6": {
+    "A": [
+      "2017-01-01",
+      "2020-04-01"
+    ],
+    "B": [
+      "2017-01-01",
+      "2020-04-01"
+    ],
+    "C": [
+      "2017-01-01",
+      "2020-04-01"
+    ],
+    "D": [
+      "2017-01-01",
+      "2020-04-01"
+    ],
+    "E": [
+      "2017-01-01",
+      "2020-04-01",
+      "2020-05-01"
+    ],
+    "F": [
+      "2017-01-01",
+      "2020-04-01"
+    ],
+    "G": [
+      "2017-01-01",
+      "2020-05-01"
+    ],
+    "H": [
+      "2017-01-01",
+      "2020-05-01"
+    ],
+    "Ref": [
+      "2017-01-01",
+      "2020-04-01",
+      "2020-05-01"
+    ]
+  },
+  "specs_sin_intervencion": {
+    "A": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        1,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "B": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        1,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "C": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        2,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "D": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        2,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "E": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        1,
+        0,
+        1
+      ],
+      "constante": true,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "F": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        1,
+        0,
+        1
+      ],
+      "constante": true,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "G": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        0,
+        1,
+        1
+      ],
+      "constante": false,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "H": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        0,
+        1,
+        1
+      ],
+      "constante": false,
+      "intervenciones": [],
+      "mensuales": false
+    },
+    "Ref": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        0,
+        0,
+        0
+      ],
+      "constante": false,
+      "intervenciones": [],
+      "mensuales": true
+    }
+  },
+  "specs_intervencion": {
+    "A": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        1,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": [
+        {
+          "fecha": "2017-01-01",
+          "forma": "escalon"
+        },
+        {
+          "fecha": "2020-04-01",
+          "forma": "escalon"
+        }
+      ],
+      "mensuales": false
+    },
+    "B": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        1,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": [
+        {
+          "fecha": "2017-01-01",
+          "forma": "escalon"
+        },
+        {
+          "fecha": "2020-04-01",
+          "forma": "escalon"
+        }
+      ],
+      "mensuales": false
+    },
+    "C": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        2,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": [
+        {
+          "fecha": "2017-01-01",
+          "forma": "pulso"
+        },
+        {
+          "fecha": "2020-04-01",
+          "forma": "escalon"
+        }
+      ],
+      "mensuales": false
+    },
+    "D": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        2,
+        0,
+        0
+      ],
+      "constante": true,
+      "intervenciones": [
+        {
+          "fecha": "2017-01-01",
+          "forma": "escalon"
+        },
+        {
+          "fecha": "2020-04-01",
+          "forma": "escalon"
+        }
+      ],
+      "mensuales": false
+    },
+    "E": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        1,
+        0,
+        1
+      ],
+      "constante": true,
+      "intervenciones": [
+        {
+          "fecha": "2017-01-01",
+          "forma": "decaimiento",
+          "delta": 0.9493401763077284,
+          "delta_estimada": true
+        },
+        {
+          "fecha": "2020-04-01",
+          "forma": "gradual",
+          "delta": 0.13228247103670399,
+          "delta_estimada": true
+        },
+        {
+          "fecha": "2020-05-01",
+          "forma": "decaimiento",
+          "delta": 0.9495769752598257,
+          "delta_estimada": true
+        }
+      ],
+      "mensuales": false
+    },
+    "F": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        1,
+        0,
+        1
+      ],
+      "constante": true,
+      "intervenciones": [
+        {
+          "fecha": "2017-01-01",
+          "forma": "escalon"
+        },
+        {
+          "fecha": "2020-04-01",
+          "forma": "pulso"
+        }
+      ],
+      "mensuales": false
+    },
+    "G": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        0,
+        1,
+        1
+      ],
+      "constante": false,
+      "intervenciones": [
+        {
+          "fecha": "2017-01-01",
+          "forma": "escalon"
+        },
+        {
+          "fecha": "2020-05-01",
+          "forma": "escalon"
+        }
+      ],
+      "mensuales": false
+    },
+    "H": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        0,
+        1,
+        1
+      ],
+      "constante": false,
+      "intervenciones": [
+        {
+          "fecha": "2017-01-01",
+          "forma": "pulso"
+        },
+        {
+          "fecha": "2020-05-01",
+          "forma": "escalon"
+        }
+      ],
+      "mensuales": false
+    },
+    "Ref": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        0,
+        0,
+        0
+      ],
+      "constante": false,
+      "intervenciones": [
+        {
+          "fecha": "2017-01-01",
+          "forma": "escalon"
+        },
+        {
+          "fecha": "2020-04-01",
+          "forma": "escalon"
+        }
+      ],
+      "mensuales": true
+    },
+    "E+deriva": {
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "estacional": [
+        1,
+        0,
+        1
+      ],
+      "constante": true,
+      "intervenciones": [
+        {
+          "fecha": "2017-01-01",
+          "forma": "decaimiento",
+          "delta": 0.9493401763077284,
+          "delta_estimada": true
+        },
+        {
+          "fecha": "2020-04-01",
+          "forma": "gradual",
+          "delta": 0.13228247103670399,
+          "delta_estimada": true
+        },
+        {
+          "fecha": "2020-05-01",
+          "forma": "decaimiento",
+          "delta": 0.9495769752598257,
+          "delta_estimada": true
+        },
+        {
+          "fecha": "2021-01-01",
+          "forma": "deriva",
+          "fin": "2023-12-01"
+        }
+      ],
+      "mensuales": false
+    },
+    "F+deriva": {
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "estacional": [
+        1,
+        0,
+        1
+      ],
+      "constante": true,
+      "intervenciones": [
+        {
+          "fecha": "2017-01-01",
+          "forma": "escalon"
+        },
+        {
+          "fecha": "2020-04-01",
+          "forma": "pulso"
+        },
+        {
+          "fecha": "2021-01-01",
+          "forma": "deriva",
+          "fin": "2023-12-01"
+        }
+      ],
+      "mensuales": false
+    }
+  },
+  "modelos_filtro": [
+    "A",
+    "B",
+    "D",
+    "G"
+  ],
+  "finalistas_7": [
+    "B",
+    "A",
+    "C",
+    "H",
+    "G",
+    "D",
+    "E",
+    "F",
+    "E+deriva",
+    "F+deriva"
+  ],
+  "cociente_sigma": {
+    "B": 0.8215058734940144,
+    "A": 0.8330509259819242,
+    "C": 0.8752350851121091,
+    "H": 0.9043689945125613,
+    "G": 0.8963973159636659,
+    "D": 0.8118466156655155,
+    "E": 0.8265970468341697,
+    "F": 0.8343093053020224
+  },
+  "fallas_intervencion": {
+    "A": 1,
+    "B": 2,
+    "C": 2,
+    "D": 2,
+    "E": 5,
+    "F": 5,
+    "G": 2,
+    "H": 2,
+    "Ref": 1,
+    "E+deriva": 5,
+    "F+deriva": 5
+  },
+  "normalidad": {
+    "A": {
+      "normal_aproximada": true,
+      "usar_bootstrap": false,
+      "sesgo": -0.3075856602746884,
+      "sesgo_p": 0.15222015348108447,
+      "curtosis": 0.31154804016341675,
+      "curtosis_p": 0.4683976757975259,
+      "SW_p": 0.09718732890041638,
+      "AD_p": 0.020852408858924098,
+      "JB_p": 0.27587513993276946,
+      "regla_±1": 72.3076923076923,
+      "regla_±2": 93.84615384615384,
+      "regla_±3": 100.0
+    },
+    "B": {
+      "normal_aproximada": true,
+      "usar_bootstrap": false,
+      "sesgo": -0.28576299633934393,
+      "sesgo_p": 0.18346741845936176,
+      "curtosis": 0.5896892366903166,
+      "curtosis_p": 0.16993054695741916,
+      "SW_p": 0.07088557964160215,
+      "AD_p": 0.019018624835332374,
+      "JB_p": 0.1609867434336124,
+      "regla_±1": 74.61538461538461,
+      "regla_±2": 93.84615384615384,
+      "regla_±3": 99.23076923076923
+    },
+    "D": {
+      "normal_aproximada": "False",
+      "usar_bootstrap": true,
+      "sesgo": -0.4699743395445341,
+      "sesgo_p": 0.028697913642301166,
+      "curtosis": 0.7272381947061888,
+      "curtosis_p": 0.09054024338951006,
+      "SW_p": 0.0093966887504333,
+      "AD_p": 0.0008611616884931847,
+      "JB_p": 0.021814227501175617,
+      "regla_±1": 74.61538461538461,
+      "regla_±2": 93.84615384615384,
+      "regla_±3": 99.23076923076923
+    },
+    "G": {
+      "normal_aproximada": "False",
+      "usar_bootstrap": true,
+      "sesgo": -0.7179569764871142,
+      "sesgo_p": 0.0014528908494710173,
+      "curtosis": 1.0573559428348123,
+      "curtosis_p": 0.01905085742607572,
+      "SW_p": 0.0034443925524554006,
+      "AD_p": 0.013858621536904335,
+      "JB_p": 0.00040277502364016363,
+      "regla_±1": 77.11864406779661,
+      "regla_±2": 95.76271186440678,
+      "regla_±3": 99.15254237288136
+    },
+    "Ref": {
+      "normal_aproximada": true,
+      "usar_bootstrap": false,
+      "sesgo": -0.27499977249440954,
+      "sesgo_p": 0.20052604715014033,
+      "curtosis": 0.43705275556999634,
+      "curtosis_p": 0.3090654628286722,
+      "SW_p": 0.45084955971080076,
+      "AD_p": 0.5193686915038882,
+      "JB_p": 0.26273691504576363,
+      "regla_±1": 71.53846153846153,
+      "regla_±2": 94.61538461538461,
+      "regla_±3": 99.23076923076923
+    }
+  },
+  "spec_final": {
+    "orden": [
+      0,
+      1,
+      1
+    ],
+    "estacional": [
+      0,
+      1,
+      1
+    ],
+    "constante": false,
+    "intervenciones": [
+      {
+        "fecha": "2017-01-01",
+        "forma": "escalon"
+      },
+      {
+        "fecha": "2020-05-01",
+        "forma": "escalon"
+      }
+    ],
+    "mensuales": false
+  },
+  "modelo_final": "G",
+  "usar_bootstrap": true,
+  "alias_v2": "A",
+  "modelos_validados": [
+    "A",
+    "B",
+    "D",
+    "G",
+    "Ref"
+  ],
+  "validacion": {
+    "A | Origen fijo (h = 1 a 12) | INPC (puntos)": {
+      "RMSE": 1.0799370441722258,
+      "MAE": 0.893796854191154,
+      "cobertura_95": 100.0,
+      "U_Theil": NaN
+    },
+    "A | Origen fijo (h = 1 a 12) | Inflación (pp)": {
+      "RMSE": 0.7662881001878961,
+      "MAE": 0.6351064211858367,
+      "cobertura_95": 100.0,
+      "U_Theil": 1.7933955330837503
+    },
+    "Paseo aleatorio | Origen fijo (h = 1 a 12) | Inflación (pp)": {
+      "RMSE": 0.42728337728725174,
+      "MAE": 0.3363978333333333,
+      "cobertura_95": NaN,
+      "U_Theil": NaN
+    },
+    "A | Origen móvil (h = 1) | INPC (puntos)": {
+      "RMSE": 0.3998383203910328,
+      "MAE": 0.3396973117111557,
+      "cobertura_95": 100.0,
+      "U_Theil": NaN
+    },
+    "A | Origen móvil (h = 1) | Inflación (pp)": {
+      "RMSE": 0.2857142034711781,
+      "MAE": 0.2425924292245838,
+      "cobertura_95": 100.0,
+      "U_Theil": 0.894612660880192
+    },
+    "Paseo aleatorio | Origen móvil (h = 1) | Inflación (pp)": {
+      "RMSE": 0.3193719650581174,
+      "MAE": 0.26925408333333334,
+      "cobertura_95": NaN,
+      "U_Theil": NaN
+    },
+    "B | Origen fijo (h = 1 a 12) | INPC (puntos)": {
+      "RMSE": 1.0658684070662996,
+      "MAE": 0.886462895739425,
+      "cobertura_95": 100.0,
+      "U_Theil": NaN
+    },
+    "B | Origen fijo (h = 1 a 12) | Inflación (pp)": {
+      "RMSE": 0.756414068601429,
+      "MAE": 0.6300093500252145,
+      "cobertura_95": 100.0,
+      "U_Theil": 1.7702866734572524
+    },
+    "B | Origen móvil (h = 1) | INPC (puntos)": {
+      "RMSE": 0.3990627016201801,
+      "MAE": 0.3394234761662247,
+      "cobertura_95": 100.0,
+      "U_Theil": NaN
+    },
+    "B | Origen móvil (h = 1) | Inflación (pp)": {
+      "RMSE": 0.2853082091306235,
+      "MAE": 0.24251040663728496,
+      "cobertura_95": 100.0,
+      "U_Theil": 0.8933414336436977
+    },
+    "D | Origen fijo (h = 1 a 12) | INPC (puntos)": {
+      "RMSE": 1.0554773572882792,
+      "MAE": 0.8849851679190645,
+      "cobertura_95": 100.0,
+      "U_Theil": NaN
+    },
+    "D | Origen fijo (h = 1 a 12) | Inflación (pp)": {
+      "RMSE": 0.7492744726983671,
+      "MAE": 0.6293227154215136,
+      "cobertura_95": 100.0,
+      "U_Theil": 1.753577397406333
+    },
+    "D | Origen móvil (h = 1) | INPC (puntos)": {
+      "RMSE": 0.397018426333688,
+      "MAE": 0.3554195441067165,
+      "cobertura_95": 91.66666666666666,
+      "U_Theil": NaN
+    },
+    "D | Origen móvil (h = 1) | Inflación (pp)": {
+      "RMSE": 0.2837414004149415,
+      "MAE": 0.25382653528056887,
+      "cobertura_95": 91.66666666666666,
+      "U_Theil": 0.8884355280317355
+    },
+    "G | Origen fijo (h = 1 a 12) | INPC (puntos)": {
+      "RMSE": 0.8916947816468164,
+      "MAE": 0.7772912755073165,
+      "cobertura_95": 100.0,
+      "U_Theil": NaN
+    },
+    "G | Origen fijo (h = 1 a 12) | Inflación (pp)": {
+      "RMSE": 0.632398067988043,
+      "MAE": 0.5525782817736661,
+      "cobertura_95": 100.0,
+      "U_Theil": 1.4800436937262313
+    },
+    "G | Origen móvil (h = 1) | INPC (puntos)": {
+      "RMSE": 0.32621696671418626,
+      "MAE": 0.21910937975662392,
+      "cobertura_95": 91.66666666666666,
+      "U_Theil": NaN
+    },
+    "G | Origen móvil (h = 1) | Inflación (pp)": {
+      "RMSE": 0.23327245929821144,
+      "MAE": 0.1566924484861815,
+      "cobertura_95": 91.66666666666666,
+      "U_Theil": 0.7304099445790802
+    },
+    "Ref | Origen fijo (h = 1 a 12) | INPC (puntos)": {
+      "RMSE": 0.8810350554744678,
+      "MAE": 0.762134466493805,
+      "cobertura_95": 100.0,
+      "U_Theil": NaN
+    },
+    "Ref | Origen fijo (h = 1 a 12) | Inflación (pp)": {
+      "RMSE": 0.6244941688301943,
+      "MAE": 0.5415565669315676,
+      "cobertura_95": 100.0,
+      "U_Theil": 1.4615456674092957
+    },
+    "Ref | Origen móvil (h = 1) | INPC (puntos)": {
+      "RMSE": 0.3342663928236287,
+      "MAE": 0.2600967555588601,
+      "cobertura_95": 91.66666666666666,
+      "U_Theil": NaN
+    },
+    "Ref | Origen móvil (h = 1) | Inflación (pp)": {
+      "RMSE": 0.23894364534471174,
+      "MAE": 0.185918202414494,
+      "cobertura_95": 91.66666666666666,
+      "U_Theil": 0.7481672516284584
+    }
+  },
+  "pronostico_final": {
+    "2026-12": {
+      "inflacion": 4.1231205062209675,
+      "li_95": 3.655523436990027,
+      "ls_95": 4.592826937422156,
+      "inpc": 148.9397940345086,
+      "li_95_oficial": 3.511779754081501,
+      "ls_95_oficial": 4.551000682794792
+    },
+    "2027-12": {
+      "inflacion": 4.468866739528998,
+      "li_95": 2.0201964888179935,
+      "ls_95": 6.976309529433999,
+      "inpc": 155.59571495203974,
+      "li_95_oficial": 1.9311941204691077,
+      "ls_95_oficial": 6.853174913889702
+    }
+  },
+  "fallas_muestra_completa": 2,
+  "criterios_completa": {
+    "loglik": -5.104473380354547,
+    "k": 5,
+    "n": 130,
+    "AIC": 20.208946760709093,
+    "BIC": 34.54661901298701
+  }
+}

@@ -1,0 +1,2 @@
+﻿modelo,sigma2_a,loglik,k,n,AIC,BIC,cociente_sigma
+"ARIMA(1,1,0) + indicadoras mensuales + escalón 2017-01, pulso 2020-04, cambio temporal de deriva 2021-01",0.0383561,27.4221,17,130,-20.8443,27.9038,0.783068

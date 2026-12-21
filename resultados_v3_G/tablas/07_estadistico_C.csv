@@ -1,0 +1,20 @@
+﻿modelo,fecha,evento,C,H,critico,valor_p,rechaza,decision
+B,2017-01-01,Gasolinazo,26.6449,12,21.0261,0.00868929,True,Se rechaza H0 al 5%
+B,2020-04-01,Pandemia (abril),28.0353,12,21.0261,0.00546666,True,Se rechaza H0 al 5%
+A,2017-01-01,Gasolinazo,23.9501,12,21.0261,0.0206612,True,Se rechaza H0 al 5%
+A,2020-04-01,Pandemia (abril),28.6901,12,21.0261,0.00437926,True,Se rechaza H0 al 5%
+C,2017-01-01,Gasolinazo,23.5061,12,21.0261,0.0237243,True,Se rechaza H0 al 5%
+C,2020-04-01,Pandemia (abril),28.2088,12,21.0261,0.00515572,True,Se rechaza H0 al 5%
+H,2017-01-01,Gasolinazo,17.5531,12,21.0261,0.129948,False,No se rechaza H0 al 5%
+H,2020-05-01,Pandemia (mayo),26.0617,12,21.0261,0.0105202,True,Se rechaza H0 al 5%
+G,2017-01-01,Gasolinazo,19.1952,12,21.0261,0.0839243,False,No se rechaza H0 al 5%
+G,2020-05-01,Pandemia (mayo),25.3465,12,21.0261,0.0132635,True,Se rechaza H0 al 5%
+D,2017-01-01,Gasolinazo,26.2127,12,21.0261,0.0100141,True,Se rechaza H0 al 5%
+D,2020-04-01,Pandemia (abril),27.3304,12,21.0261,0.00692354,True,Se rechaza H0 al 5%
+E,2017-01-01,Gasolinazo,23.5538,12,21.0261,0.023376,True,Se rechaza H0 al 5%
+E,2020-04-01,Pandemia (abril),29.4454,12,21.0261,0.00338182,True,Se rechaza H0 al 5%
+E,2020-05-01,Pandemia (mayo),20.4391,12,21.0261,0.0592218,False,No se rechaza H0 al 5%
+F,2017-01-01,Gasolinazo,25.924,12,21.0261,0.0110028,True,Se rechaza H0 al 5%
+F,2020-04-01,Pandemia (abril),28.3667,12,21.0261,0.00488758,True,Se rechaza H0 al 5%
+E+deriva,2021-01-01,Cambio de deriva,18.2184,12,21.0261,0.109218,False,No se rechaza H0 al 5%
+F+deriva,2021-01-01,Cambio de deriva,19.9317,12,21.0261,0.0683886,False,No se rechaza H0 al 5%

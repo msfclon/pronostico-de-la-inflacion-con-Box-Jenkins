@@ -1,0 +1,5 @@
+﻿modelo,orden,estacional,justificacion
+A,"(1, 1, 0)","(1, 0, 0)",FACP regular se corta en k=1 y FACP estacional se corta en k=12
+B,"(0, 1, 1)","(1, 0, 0)",FAC regular se corta en k=1; FACP estacional se corta en k=12
+C,"(1, 1, 0)","(1, 0, 1)","FACP regular se corta en k=1; FAC en 12, 24, 36 decae más lento que una SAR(1) (mixto estacional)"
+D,"(0, 1, 1)","(1, 0, 1)",FAC regular se corta en k=1; FAC estacional decae lento (mixto estacional)

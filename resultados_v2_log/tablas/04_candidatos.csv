@@ -1,0 +1,7 @@
+﻿modelo,orden,estacional,justificacion
+A,"(1, 1, 0)","(1, 0, 0)",FACP regular se corta en k=1 (φ22=-0.09); FACP estacional solo significativa en k=12
+B,"(0, 1, 1)","(1, 0, 0)",FAC regular se corta en k=1 (r2=0.11); FACP estacional solo significativa en k=12
+C,"(1, 1, 0)","(2, 0, 0)","FAC en 12, 24, 36, 48 (0.37, 0.23, 0.21, 0.31) decae más lento que una SAR(1): P=2"
+D,"(0, 1, 1)","(2, 0, 0)",MA(1) regular con el decaimiento estacional lento de la FAC: P=2
+E,"(1, 1, 0)","(1, 0, 1)","FAC estacional lenta y FACP estacional cortada en 12: mixto estacional SARMA(1,1)"
+F,"(0, 1, 1)","(1, 0, 1)","MA(1) regular con mixto estacional SARMA(1,1)"

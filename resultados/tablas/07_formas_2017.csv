@@ -1,0 +1,5 @@
+﻿gasolinazo,pandemia,omegas,efecto_pct,deltas,coherente,omegas_significativos,sigma_a,max_abs_e,n_atipicos,AIC,BIC
+escalón ene-17,pulso abr-20,1.101 (ee 0.195); -0.694 (ee 0.117),+1.11%; -0.69%,,True,True,0.204476,3.09251,1,-11.5218,34.3588
+gradual ene-17,pulso abr-20,1.160 (ee 0.204); -0.694 (ee 0.117),+1.17%; -0.69%,0.140,True,True,0.2042,3.09648,1,-9.87843,38.8697
+decaimiento ene-17,pulso abr-20,1.064 (ee 0.191); -0.693 (ee 0.117),+1.07%; -0.69%,0.949,True,True,0.204983,3.08894,1,-8.87403,39.8741
+pulso ene-17,pulso abr-20,0.517 (ee 0.121); -0.692 (ee 0.121),+0.52%; -0.69%,,False,True,0.21392,2.95751,1,0.234383,46.1149

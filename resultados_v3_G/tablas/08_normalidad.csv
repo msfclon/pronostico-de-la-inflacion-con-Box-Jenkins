@@ -1,0 +1,26 @@
+﻿modelo,prueba,estadistico,valor_p,decision
+A,Shapiro-Wilk,0.982712,0.0971873,No se rechaza H0 al 5%
+A,Anderson-Darling,0.901892,0.0208524,Se rechaza H0 al 5%
+A,Jarque-Bera,2.57561,0.275875,No se rechaza H0 al 5%
+A,Sesgo S = -0.308: z_S = S/√(6/n),-1.43173,0.15222,No se rechaza H0 al 5%
+A,Curtosis en exceso K = 0.312: z_K = K/√(24/n),0.725089,0.468398,No se rechaza H0 al 5%
+B,Shapiro-Wilk,0.981343,0.0708856,No se rechaza H0 al 5%
+B,Anderson-Darling,0.918018,0.0190186,Se rechaza H0 al 5%
+B,Jarque-Bera,3.65287,0.160987,No se rechaza H0 al 5%
+B,Sesgo S = -0.286: z_S = S/√(6/n),-1.33015,0.183467,No se rechaza H0 al 5%
+B,Curtosis en exceso K = 0.590: z_K = K/√(24/n),1.37243,0.169931,No se rechaza H0 al 5%
+D,Shapiro-Wilk,0.972409,0.00939669,Se rechaza H0 al 5%
+D,Anderson-Darling,1.46118,0.000861162,Se rechaza H0 al 5%
+D,Jarque-Bera,7.65039,0.0218142,Se rechaza H0 al 5%
+D,Sesgo S = -0.470: z_S = S/√(6/n),-2.18761,0.0286979,Se rechaza H0 al 5%
+D,Curtosis en exceso K = 0.727: z_K = K/√(24/n),1.69255,0.0905402,No se rechaza H0 al 5%
+G,Shapiro-Wilk,0.964751,0.00344439,Se rechaza H0 al 5%
+G,Anderson-Darling,0.972882,0.0138586,Se rechaza H0 al 5%
+G,Jarque-Bera,15.6343,0.000402775,Se rechaza H0 al 5%
+G,Sesgo S = -0.718: z_S = S/√(6/n),-3.18393,0.00145289,Se rechaza H0 al 5%
+G,Curtosis en exceso K = 1.057: z_K = K/√(24/n),2.34453,0.0190509,Se rechaza H0 al 5%
+Ref,Shapiro-Wilk,0.989741,0.45085,No se rechaza H0 al 5%
+Ref,Anderson-Darling,0.325127,0.519369,No se rechaza H0 al 5%
+Ref,Jarque-Bera,2.6732,0.262737,No se rechaza H0 al 5%
+Ref,Sesgo S = -0.275: z_S = S/√(6/n),-1.28005,0.200526,No se rechaza H0 al 5%
+Ref,Curtosis en exceso K = 0.437: z_K = K/√(24/n),1.01718,0.309065,No se rechaza H0 al 5%

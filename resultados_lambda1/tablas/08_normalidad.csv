@@ -1,0 +1,6 @@
+﻿prueba,estadistico,valor_p,decision
+Shapiro-Wilk,0.985137,0.169113,No se rechaza H0 al 5%
+Anderson-Darling,0.799636,0.0373906,Se rechaza H0 al 5%
+Jarque-Bera,3.5094,0.172959,No se rechaza H0 al 5%
+Sesgo S = -0.100: z_S = S/√(6/n),-0.463505,0.643003,No se rechaza H0 al 5%
+Curtosis en exceso K = 0.780: z_K = K/√(24/n),1.81509,0.0695096,No se rechaza H0 al 5%

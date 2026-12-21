@@ -1,0 +1,13 @@
+﻿,"A: SARIMA(1,1,0)(1,0,0)12","B: SARIMA(0,1,1)(1,0,0)12","C: SARIMA(1,1,0)(2,0,0)12","D: SARIMA(0,1,1)(2,0,0)12","E: SARIMA(1,1,0)(1,0,1)12","F: SARIMA(0,1,1)(1,0,1)12"
+1. Media cero,Sí (p = 0.883),Sí (p = 0.869),Sí (p = 0.826),Sí (p = 0.811),Sí (p = 0.579),Sí (p = 0.519)
+2. Varianza constante,Sí (BP p = 0.260),Sí (BP p = 0.164),Sí (BP p = 0.359),Sí (BP p = 0.227),Sí (BP p = 0.367),Sí (BP p = 0.270)
+3. Normalidad,No (SW p = 0.001; AD p = 0.003; JB p = 0.000),No (SW p = 0.000; AD p = 0.005; JB p = 0.000),No (SW p = 0.000; AD p = 0.000; JB p = 0.000),No (SW p = 0.000; AD p = 0.001; JB p = 0.000),No (SW p = 0.000; AD p = 0.001; JB p = 0.000),No (SW p = 0.000; AD p = 0.002; JB p = 0.000)
+4. Independencia,Sí (LB p = 0.45/0.40/0.45; DW = 1.94),Sí (LB p = 0.67/0.52/0.52; DW = 1.96),Sí (LB p = 0.57/0.68/0.76; DW = 1.95),Sí (LB p = 0.65/0.68/0.61; DW = 1.94),Sí (LB p = 0.50/0.77/0.84; DW = 1.96),Sí (LB p = 0.43/0.72/0.65; DW = 1.93)
+5. Parsimonia,Sí (todos significativos),Sí (todos significativos),Sí (todos significativos),No (no signif.: Φ2),"No (no signif.: c, Φ1, Θ1)","No (no signif.: c, Φ1, Θ1)"
+6. Admisibilidad,Sí (módulo mín. = 2.769),Sí (módulo mín. = 2.632),Sí (módulo mín. = 1.711),Sí (módulo mín. = 1.744),No (módulo mín. = 1.003),No (módulo mín. = 1.003)
+7. Estabilidad,Sí (máx. |r| = 0.46),Sí (máx. |r| = 0.69),Sí (máx. |r| = 0.47),Sí (máx. |r| = 0.51),No (hessiano no invertible),No (hessiano no invertible)
+8. Sin atípicos,"No (atípicos: 2017-01 (+4.24), 2020-04 (-3.78))","No (atípicos: 2017-01 (+4.40), 2020-04 (-3.71))","No (atípicos: 2017-01 (+4.30), 2020-04 (-3.43))","No (atípicos: 2017-01 (+4.47), 2020-04 (-3.40))","No (atípicos: 2017-01 (+4.33), 2020-04 (-3.15), 2020-05 (+3.03))","No (atípicos: 2017-01 (+4.49), 2020-04 (-3.06))"
+Supuestos que fallan,2,2,2,3,5,5
+Parámetros ARMA,2,2,3,3,3,3
+AIC,67.511,66.850,65.320,65.410,53.063,53.847
+BIC,78.981,78.320,79.658,79.747,67.401,68.184

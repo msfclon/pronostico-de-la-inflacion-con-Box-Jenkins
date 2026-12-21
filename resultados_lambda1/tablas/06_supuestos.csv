@@ -1,0 +1,13 @@
+﻿,"A: SARIMA(1,1,0)(1,0,0)12","B: SARIMA(0,1,1)(1,0,0)12","C: SARIMA(1,1,0)(1,0,1)12","D: SARIMA(0,1,1)(1,0,1)12"
+1. Media cero,Sí (p = 0.852),Sí (p = 0.836),Sí (p = 0.253),Sí (p = 0.237)
+2. Varianza constante,Sí (BP p = 0.446),Sí (BP p = 0.664),Sí (BP p = 0.291),Sí (BP p = 0.514)
+3. Normalidad,No (SW p = 0.014; AD p = 0.009; JB p = 0.000),No (SW p = 0.022; AD p = 0.021; JB p = 0.000),No (SW p = 0.014; AD p = 0.011; JB p = 0.001),No (SW p = 0.027; AD p = 0.014; JB p = 0.002)
+4. Independencia,Sí (LB p = 0.42/0.42/0.49; DW = 1.92),Sí (LB p = 0.70/0.65/0.72; DW = 1.96),Sí (LB p = 0.33/0.64/0.87; DW = 1.97),Sí (LB p = 0.23/0.63/0.81; DW = 1.94)
+5. Parsimonia,Sí (todos significativos),Sí (todos significativos),No (no signif.: c),No (no signif.: c)
+6. Admisibilidad,Sí (módulo mín. = 2.720),Sí (módulo mín. = 2.472),No (módulo mín. = 1.004),No (módulo mín. = 1.010)
+7. Estabilidad,Sí (máx. |r| = 0.47),Sí (máx. |r| = 0.69),No (máx. |r| = 1.00),No (máx. |r| = 1.00)
+8. Sin atípicos,"No (atípicos: 2017-01 (+3.48), 2020-04 (-3.67))","No (atípicos: 2017-01 (+3.62), 2020-04 (-3.60))","No (atípicos: 2017-01 (+3.55), 2020-04 (-3.06), 2020-05 (+2.92))","No (atípicos: 2017-01 (+3.70), 2020-04 (-3.00))"
+Supuestos que fallan,2,2,5,5
+Parámetros ARMA,2,2,3,3
+AIC,93.031,91.499,80.600,80.852
+BIC,104.501,102.969,94.938,95.190

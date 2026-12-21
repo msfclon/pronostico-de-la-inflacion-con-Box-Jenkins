@@ -1,0 +1,5 @@
+﻿validacion,escala,RMSE,MAE,MAPE,cobertura_50,cobertura_80,cobertura_95
+Origen fijo (h = 1 a 12),INPC (puntos),0.676328,0.565431,0.388612,58.3333,100,100
+Origen fijo (h = 1 a 12),Inflación (pp),0.481823,0.403024,11.0743,58.3333,100,100
+Origen móvil (h = 1),INPC (puntos),0.399323,0.346772,0.238265,25,58.3333,83.3333
+Origen móvil (h = 1),Inflación (pp),0.285314,0.247652,6.35909,25,58.3333,83.3333
