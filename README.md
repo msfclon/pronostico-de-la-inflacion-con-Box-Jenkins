@@ -36,7 +36,7 @@ La ventaja es clara a uno y dos meses, y pequeña a tres y cuatro. Más allá, l
 
 ## Para profundizar
 
-Aquí solo dejo lo esencial. En el [**reporte técnico**](reporte/Reporte_tecnico_inflacion.pdf) explico a detalle las pruebas de estacionalidad, la estimación, el análisis de intervención, la verificación de supuestos, la comparación con otros modelos, las limitaciones y el cálculo del pronóstico paso a paso.
+Aquí solo dejo lo esencial. En el [**reporte técnico**](reporte/Reporte_tecnico_inflacion.pdf) explico a detalle cómo elegí la transformación y la forma de modelar la estacionalidad, la estimación, el análisis de intervención, la verificación de supuestos, la comparación con otros modelos, las limitaciones y el cálculo del pronóstico paso a paso.
 
 Si prefieres una lectura corta y sin fórmulas, escribí un [**resumen para público general**](reporte/Resumen_inflacion.pdf).
 
